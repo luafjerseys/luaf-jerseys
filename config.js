@@ -63,6 +63,13 @@ window.LUAF = {
       boton: "Ver jerseys",
       liga: "#catalogo",
       jerseys: ["N007", "F0217", "F1082"]
+    },
+    {
+      lusox: true,  // flyer con el estilo de LUSOX; los precios salen de "lusox", abajo
+      titulo: "Pisa firme.",
+      texto: "Calcetas antiderrapantes para futbol. Envío gratis a todo México.",
+      boton: "Elegir mis pares",
+      liga: "#lusox"
     }
   ],
 
