@@ -31,10 +31,11 @@ window.LUAF = {
   descuentoNfl: { desde: 2, porJersey: 50 },
 
   // Promociones que pasan en la página de inicio, en este orden.
-  // Para poner un flyer tuyo: { imagen: "promos/mi-flyer.jpg", descripcion: "Qué dice el flyer", liga: "#nfl" }
+  // Para poner un flyer tuyo: { imagen: "promos/mi-flyer.jpg", imagenPc: "promos/mi-flyer-pc.jpg", descripcion: "Qué dice el flyer", liga: "#nfl" }
   promos: [
     {
-      imagen: "promos/nfl-lleva-2.jpg",
+      imagen: "promos/nfl-lleva-2.jpg",       // celular, 1080 x 1350
+      imagenPc: "promos/nfl-lleva-2-pc.jpg",  // computadora, 2480 x 960 (opcional)
       descripcion: "Oferta: lleva 2 o más jerseys de NFL y cada uno baja $50. El descuento se aplica solo en tu pedido.",
       liga: "#nfl"
     },
