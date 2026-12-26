@@ -8,6 +8,12 @@ window.LUAF = {
   // true muestra "Envío gratis" en el pedido y en el mensaje.
   envioGratis: true,
 
+  // Tiempos de entrega. Salen en la portada, en cada jersey y en el pedido.
+  entregas: {
+    envio: "7 a 10 días hábiles",
+    inmediata: "Chihuahua, Chihuahua"
+  },
+
   // true esconde chamarras, sudaderas, conjuntos y pants. Con false vuelven a salir.
   ocultarRopa: true,
 
@@ -52,7 +58,7 @@ window.LUAF = {
       titulo: "Envío gratis",
       resalta: "a todo México",
       etiqueta: "En todos los jerseys",
-      texto: "Haz tu pedido por WhatsApp.",
+      texto: "Llega en alrededor de 7 a 10 días hábiles. En Chihuahua, Chihuahua, la entrega es inmediata.",
       mapa: true,
       boton: "Ver jerseys",
       liga: "#catalogo",

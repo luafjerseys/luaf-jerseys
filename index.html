@@ -169,6 +169,7 @@ section{padding-block:56px}
 .pasos{background:var(--tint)}
 .pasos ol{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin:24px 0 0;padding:0;list-style:none}
 .pasos .d{font-size:19px;margin-bottom:8px}
+.env ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin:24px 0 0;padding:0;list-style:none}.env li{display:flex;gap:18px;align-items:flex-start;padding:24px;border-radius:20px;background:var(--tint)}.env .ic{width:52px;height:52px;padding:13px;border-radius:99px;background:#000}.env .d{font-size:17px}.env .tm{font:900 clamp(19px,2.2vw,28px)/1.15 "Saira Expanded","Saira",sans-serif;color:var(--deep);margin:8px 0}
 .guia{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px;margin-top:24px}
 table{width:100%;border-collapse:collapse;margin:12px 0}
 th,td{padding:10px 6px;text-align:left;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
@@ -208,6 +209,7 @@ fieldset{border:0;margin:0;padding:0}legend{padding:0;font-weight:700;margin-bot
 .ta input:checked+span{background:var(--azul);border-color:var(--azul);color:#000}.ta input:focus-visible+span{outline:3px solid var(--ink);outline-offset:2px}
 .chk{display:flex;align-items:center;gap:10px;min-height:44px;font-weight:700;cursor:pointer}.chk input{width:24px;height:24px;margin:0;accent-color:var(--azul);flex:none}
 .dor{display:grid;grid-template-columns:2fr 1fr;gap:10px;margin-top:-6px}
+.ent{margin:0;font-size:15px;line-height:1.35}.ent+.ent{margin-top:-4px}
 .amplia{background:color-mix(in srgb,var(--azul) 18%,transparent);border-radius:12px;padding:12px 14px}.amplia p{margin:0}.guia .amplia{margin-top:12px}
 .err{color:light-dark(#B3261E,#FF9A92);font-weight:600;min-height:1.5em}
 #cesta{margin:0 0 0 auto;width:min(460px,100%);height:100dvh;max-height:100dvh;max-width:100%;overflow:auto}
@@ -229,7 +231,7 @@ fieldset{border:0;margin:0;padding:0}legend{padding:0;font-weight:700;margin-bot
 .fil .w,.fil:nth-child(even) .w{grid-template-columns:minmax(0,1fr);gap:18px}.fil:nth-child(even) .ft{order:0}.fp{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:-16px;padding:0 16px 4px;scroll-padding-inline:16px;gap:12px;scrollbar-width:none}.fp li{flex:0 0 66%;scroll-snap-align:start}.fp .wz{font-size:11.5px;gap:5px;white-space:nowrap;padding:6px}.fp .wz img{width:20px;height:20px}
 .ben ul{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 14px}.ben .d{font-size:14px}#flota span{display:none}#flota{right:12px;bottom:12px}#flota i{width:54px;height:54px}
 .tabs{flex-wrap:nowrap;overflow-x:auto;margin-inline:-16px;padding:0 22px 6px;scrollbar-width:none}.tabs button{flex:none}
-.pasos ol,.guia{grid-template-columns:minmax(0,1fr)}section{padding-block:40px}
+.pasos ol,.guia,.env ul{grid-template-columns:minmax(0,1fr)}section{padding-block:40px}
 #lista{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.tx{padding:10px}.tx .d{font-size:14px}.tx .p{font-size:15px}.et{left:8px;top:8px;padding:2px 8px}
 #lista .wz{margin:0 6px 8px;padding:6px;gap:5px;font-size:13px}#lista .wz img{width:24px;height:24px}
 .pg{grid-template-columns:minmax(0,1fr)}.inf{padding:20px}}
@@ -292,6 +294,12 @@ fieldset{border:0;margin:0;padding:0}legend{padding:0;font-weight:700;margin-bot
 <li><p class="d">Mándalo</p><p>Se abre WhatsApp con tu lista. Ahí te confirmamos disponibilidad y entrega. El envío es gratis.</p></li></ol>
 </div></section>
 
+<section class="env" id="envios"><div class="w">
+<h2>Envíos y entregas</h2>
+<ul><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6h12v10H2zM14 9h4l4 4v3h-8z"/><circle cx="6.5" cy="17.5" r="2"/><circle cx="17.5" cy="17.5" r="2"/></svg><div><p class="d">Todo México</p><p class="tm" id="et1"></p><p>Es un tiempo aproximado. El envío es gratis en todos los jerseys.</p></div></li>
+<li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.200 7-11.500A7 7 0 0 0 5 9.500C5 14.800 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.500"/></svg><div><p class="d" id="et2"></p><p class="tm">Entrega inmediata</p><p>Acuerda tu entrega con nosotros por WhatsApp.</p></div></li></ul>
+</div></section>
+
 <section id="tallas"><div class="w">
 <h2>Encuentra tu talla</h2>
 <div class="guia">
@@ -301,7 +309,7 @@ fieldset{border:0;margin:0;padding:0}legend{padding:0;font-weight:700;margin-bot
 <p class="nota">Medidas en centímetros, con 1 a 3 cm de diferencia posible. La versión fan es más holgada. Para fan, retro, mujer y niños pregúntanos las medidas.</p><div class="amplia"><p><strong>La versión jugador viene una talla reducida</strong></p><p>Corte regular: pide una talla más.<br>Corte holgado: pide dos tallas más.</p></div></div>
 </div></div></section>
 <section class="ben osc" aria-label="Por qué comprar con nosotros"><div class="w"><ul>
-<li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6h12v10H2zM14 9h4l4 4v3h-8z"/><circle cx="6.5" cy="17.5" r="2"/><circle cx="17.5" cy="17.5" r="2"/></svg><p class="d">Envío gratis</p><p>A todo México, en todos los jerseys.</p></li>
+<li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6h12v10H2zM14 9h4l4 4v3h-8z"/><circle cx="6.5" cy="17.5" r="2"/><circle cx="17.5" cy="17.5" r="2"/></svg><p class="d">Envío gratis</p><p>A todo México. <span id="et3"></span></p></li>
 <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4L7 20M17 4l-2 16M4 9h16M3.500 15h16"/></svg><p class="d">Tu nombre y número</p><p>Personaliza tu jersey de futbol por $50 más.</p></li>
 <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3L3 6l2 5 2-1v11h10V10l2 1 2-5-5-3c-.6 1.4-2 2.500-4 2.500S8.600 4.400 8 3z"/></svg><p class="d">Tallas hasta 4XL</p><p>En futbol de adulto. Te ayudamos a elegir la tuya.</p></li>
 <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 4.500-3.200 7.800-8 9-4.800-1.200-8-4.500-8-9V6z"/><path d="M8.500 12l2.500 2.500 4.500-5"/></svg><p class="d">Primero confirmamos</p><p>Revisamos tu pedido contigo por WhatsApp antes de que pagues.</p></li>
@@ -321,7 +329,7 @@ fieldset{border:0;margin:0;padding:0}legend{padding:0;font-weight:700;margin-bot
 
 <footer><div class="w"><div><svg viewBox="0 0 988.25 411.38" fill="#039ED9" role="img" aria-label="LUAF Jerseys"><use href="#iso"/></svg><p class="nota">Jerseys de NFL y futbol con envío gratis a todo México.</p></div>
 <div><p class="d">Jerseys</p><a href="#nfl">NFL</a><a href="#liga-mx">Liga MX</a><a href="#selecciones">Selecciones</a><a href="#europa">Clubes de Europa</a><a href="#retro">Retro</a></div>
-<div><p class="d">Ayuda</p><a href="#pasos">Cómo pedir</a><a href="#tallas">Guía de tallas</a><a id="fwa" href="https://wa.me/" target="_blank" rel="noopener">WhatsApp</a></div>
+<div><p class="d">Ayuda</p><a href="#pasos">Cómo pedir</a><a href="#envios">Envíos y entregas</a><a href="#tallas">Guía de tallas</a><a id="fwa" href="https://wa.me/" target="_blank" rel="noopener">WhatsApp</a></div>
 <div><p class="d">Síguenos</p><a id="ig" href="https://www.instagram.com/luafjerseys_/">Instagram: @luafjerseys_</a></div></div></footer>
 <a id="flota" href="https://wa.me/" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp"><span>¿Dudas? Escríbenos</span><i><img src="whatsapp.png" alt="" width="46" height="46"></i></a>
 <dialog id="prod" aria-labelledby="pn"><button class="x" data-c aria-label="Cerrar">×</button><div class="pg"><div class="gal" id="gal"></div><div class="inf" id="inf"></div></div></dialog>
@@ -330,7 +338,7 @@ fieldset{border:0;margin:0;padding:0}legend{padding:0;font-weight:700;margin-bot
 <ul id="items"></ul><p id="cv">Todavía no agregas jerseys. Elige el tuyo en el catálogo.</p>
 <label class="campo">Tu nombre<input id="cnombre" autocomplete="name"></label>
 <label class="campo">Nota (ciudad, dudas)<textarea id="cnota" rows="3"></textarea></label>
-<div class="fin"><p class="amplia" id="dn" role="status" hidden></p><p class="d" id="total" style="font-size:20px"></p><p id="eg" hidden><strong>Envío gratis</strong></p><a class="b z" id="wa" href="https://wa.me/">Enviar por WhatsApp</a><button class="b o" id="copiar">Copiar pedido</button><p class="nota" id="sinnum"></p></div>
+<div class="fin"><p class="amplia" id="dn" role="status" hidden></p><p class="d" id="total" style="font-size:20px"></p><p id="eg" hidden><strong>Envío gratis</strong></p><p class="nota" id="et4"></p><a class="b z" id="wa" href="https://wa.me/">Enviar por WhatsApp</a><button class="b o" id="copiar">Copiar pedido</button><p class="nota" id="sinnum"></p></div>
 </div></dialog>
 <div id="av" role="status"></div>
 
@@ -501,7 +509,11 @@ marca=()=>men.querySelectorAll('.mt').forEach((b,i)=>M[i][1]()?b.setAttribute('a
 const av=[C.envioGratis&&'<b>Envío gratis</b>',DP&&`Lleva ${DD} o más de NFL: <b>$${DP} menos</b> c/u`].filter(Boolean);
 if(av.length){$('avi').innerHTML=av.join(' · ');$('avi').hidden=false}}
 
-document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(a&&a.getAttribute('href')===location.hash&&!/^#(tallas|pasos)$/.test(location.hash)){e.preventDefault();ruta()}});
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(a&&a.getAttribute('href')===location.hash&&!/^#(tallas|pasos|envios)$/.test(location.hash)){e.preventDefault();ruta()}});
+
+/* entregas */
+const EN=C.entregas||{},ENT=[EN.envio&&`<strong>Envío a todo México:</strong> alrededor de ${esc(EN.envio)}`,EN.inmediata&&`<strong>${esc(EN.inmediata)}:</strong> entrega inmediata`].filter(Boolean);
+$('et1').textContent=EN.envio||'';$('et2').textContent=EN.inmediata||'';$('et3').textContent=EN.envio?'Llega en alrededor de '+EN.envio+'.':'';$('et4').innerHTML=ENT.join('<br>');
 
 /* producto */
 let act=null,volver='';
@@ -512,7 +524,7 @@ function abre(p){act=p;const L=p.s?p.s.split(' '):[];
   ${p.d==='N'?`<div class="amplia"><p><strong>Viene una talla más amplia</strong></p><p>Corte regular: pide una talla menos.<br>Corte holgado: pide tu talla de siempre.</p></div>`:p.v==='Jugador'?`<div class="amplia"><p><strong>Viene una talla reducida</strong></p><p>Corte regular: pide una talla más.<br>Corte holgado: pide dos tallas más.</p></div>`:''}
   ${L.length?`<fieldset><legend>Elige tu talla</legend><div class="ta">${L.map(t=>`<label><input type="radio" name="talla" value="${t}"><span>${t}</span></label>`).join('')}</div></fieldset>`:`<label class="campo">Escribe tu talla<input id="tlibre" maxlength="20" placeholder="Ej. M, o 10 años" autocomplete="off"></label>`}
   ${p.d==='F'&&!p.ropa&&!p.x?`<label class="chk"><input type="checkbox" id="dsi"><span>Agregar dorsal${DOR?' (+'+din(DOR)+')':''}</span></label><div class="dor" id="dor" hidden><label class="campo">Nombre<input id="dnom" maxlength="16" autocomplete="off"></label><label class="campo">Número<input id="dnum" maxlength="2" inputmode="numeric" autocomplete="off"></label></div>`:''}
-  <p class="err" id="perr" role="alert"></p><button class="b z" id="agrega">Agregar al pedido</button><a class="wz" id="directo" href="${esc(compra(p))}" target="_blank" rel="noopener">${WL}</a><a href="#tallas" class="nota">Ver guía de tallas</a><p class="nota">Te confirmamos disponibilidad por WhatsApp.</p>`;
+  <p class="err" id="perr" role="alert"></p><button class="b z" id="agrega">Agregar al pedido</button><a class="wz" id="directo" href="${esc(compra(p))}" target="_blank" rel="noopener">${WL}</a>${ENT.map(x=>`<p class="ent">${x}</p>`).join("")}<a href="#tallas" class="nota">Ver guía de tallas</a><p class="nota">Te confirmamos disponibilidad por WhatsApp.</p>`;
   mira($('gal'));
   if(p.f.length>1){const c=$('car'),ir=d=>{const i=Math.round(c.scrollLeft/c.clientWidth)+d;c.scrollTo({left:((i+p.f.length)%p.f.length)*c.clientWidth})};
     $('ant').onclick=()=>ir(-1);$('sig').onclick=()=>ir(1);c.onscroll=()=>$('pos').textContent=(Math.round(c.scrollLeft/c.clientWidth)+1)+' de '+p.f.length;
