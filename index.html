@@ -359,10 +359,11 @@ const EQ=new Map(P.map(p=>[(p.d==='N'?'nfl-':'futbol-')+slug(p.e),p]));
 function ruta(){const h=location.hash.slice(1),c=h.toUpperCase();
   if(por.has(c)){abre(por.get(c));return}
   if($('prod').open)$('prod').close();
-  if(h==='nfl'||h==='futbol'){pon({d:h==='nfl'?'N':'F'});alCat()}
+  if(h==='catalogo'){pon({});alCat()}
+  else if(h==='nfl'||h==='futbol'){pon({d:h==='nfl'?'N':'F'});alCat()}
   else if(EQ.has(h)){const p=EQ.get(h);pon({d:p.d,g:p.d==='F'?p.g:'',e:p.e});alCat()}}
 addEventListener('hashchange',ruta);
-document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(a&&a.getAttribute('href')===location.hash&&/^#(nfl|futbol)/.test(location.hash)){e.preventDefault();ruta()}});
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(a&&a.getAttribute('href')===location.hash&&/^#(nfl|futbol|catalogo)/.test(location.hash)){e.preventDefault();ruta()}});
 
 /* producto */
 let act=null,volver='';

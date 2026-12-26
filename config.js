@@ -41,11 +41,11 @@ window.LUAF = {
       liga: "#nfl"
     },
     {
-      titulo: "Envío gratis",
-      texto: "En todos los jerseys de NFL y futbol.",
-      boton: "Ver futbol",
-      liga: "#futbol",
-      fotos: ["F1081", "F0216"]
+      imagen: "promos/envio-gratis.jpg",
+      imagenPc: "promos/envio-gratis-pc.jpg",
+      descripcion: "Envío gratis a todo México en todos los jerseys de NFL y futbol. Haz tu pedido por WhatsApp.",
+      boton: "Ver jerseys",
+      liga: "#catalogo"
     }
   ],
 
