@@ -37,6 +37,7 @@ window.LUAF = {
       imagen: "promos/nfl-lleva-2.jpg",       // celular, 1080 x 1350
       imagenPc: "promos/nfl-lleva-2-pc.jpg",  // computadora, 2480 x 960 (opcional)
       descripcion: "Oferta: lleva 2 o más jerseys de NFL y cada uno baja $50. El descuento se aplica solo en tu pedido.",
+      boton: "Ver NFL",  // sale debajo del flyer en celular
       liga: "#nfl"
     },
     {
