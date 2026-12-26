@@ -269,6 +269,17 @@ body:not(.vlus) #lusox,.vlus main>:not(#lusox),.vlus #flota{display:none}
 .lxo .lxb{width:100%}.lxo .lxb[aria-disabled=true]{opacity:.45}.lxo .lxb img{width:30px;height:30px}.lxo small{display:block;margin-top:12px;font-size:15px}
 .lxe{background:var(--ti);color:var(--hu)}.lxe h2{color:var(--cr);font-size:clamp(44px,5.5vw,72px)!important}.lxe .g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;margin-top:28px}.lxe h3{color:var(--cr);margin-bottom:8px!important}.lxe a{color:var(--cr)}
 @media(max-width:760px){.lxh .w,.lxp .w,.lxc .g,.lxe .g{grid-template-columns:minmax(0,1fr)}.lxh .w,.lxp .w{gap:36px}.lxl{margin-bottom:28px}.lxf img{width:min(340px,82%)}.lxf::before{inset:-24px 24%}.lxo{margin-inline:-16px;padding:28px 16px}.lxg{height:32px}}
+/* flyers con movimiento (.din): los jerseys se turnan al frente y las franjas se deslizan */
+@media(prefers-reduced-motion:no-preference){
+.din .ab3{--dx:57%}.din .ab3 a:nth-child(n){left:27%;right:auto;top:0;animation:tur 7.5s ease-in-out infinite}.din .ab3 a:nth-child(1){animation-delay:-2.5s}.din .ab3 a:nth-child(2){animation-delay:-5s}
+.din .ab3:hover a,.din .ab3:focus-within a,.quieta .din *,.quieta .din::before,.quieta .din::after{animation-play-state:paused!important}
+.din::before{animation:fr1 5s ease-in-out infinite alternate}.din::after{animation:fr2 5s ease-in-out infinite alternate}
+.din .ab3.se a b{background:#D7FF3A;color:#000;border-color:#000;animation:lat 1.25s ease-in-out infinite}
+@media(max-width:760px){.din .ab3{--dx:67%}.din .ab3 a:nth-child(n){left:29%}}}
+@keyframes tur{0%,25%{transform:none;z-index:3}33.33%,58.33%{transform:translate(calc(var(--dx)*-1),8%) rotate(-7deg) scale(.94);z-index:1}66.66%,91.66%{transform:translate(var(--dx),8%) rotate(7deg) scale(.94);z-index:1}100%{transform:none;z-index:3}}
+@keyframes fr1{from{transform:rotate(-45deg) translateX(-60px)}to{transform:rotate(-45deg) translateX(60px)}}
+@keyframes fr2{from{transform:rotate(-45deg) translateX(70px)}to{transform:rotate(-45deg) translateX(-70px)}}
+@keyframes lat{0%,100%{transform:translateX(-50%)}50%{transform:translateX(-50%) scale(1.12)}}
 /* flyer LUSOX de la portada: calcetas y precios se mueven solos, se detienen con el boton de pausa */
 .lxz{--ti:#0F1115;--cr:#F6E8A6;--hu:#FAF8F0;background:var(--ti);color:var(--hu);font:500 18px/1.4 "Barlow",system-ui,sans-serif}
 .lxz::before{left:63%;right:auto;top:0;width:21%;height:100%;border-radius:0;opacity:1;background:#039ED9;transform:skewX(-12deg)}
@@ -301,7 +312,7 @@ body:not(.vlus) #lusox,.vlus main>:not(#lusox),.vlus #flota{display:none}
 <main id="inicio">
 <section class="hero ini" id="promos" aria-label="Portada y promociones">
 <div class="pista" id="pista" tabindex="0" aria-label="Portada, desliza para ver más">
-<div class="h1s"><div class="w"><div>
+<div class="h1s din"><div class="w"><div>
 <p class="ey">LUAF Jerseys</p>
 <h1>Ponte la de<br><span class="az">tu equipo.</span></h1>
 <p class="l">NFL, Liga MX, selecciones, clubes de Europa y retro. Elige tu jersey y pídelo por WhatsApp.</p>
@@ -506,7 +517,7 @@ const A=(C.promos||[]).filter(a=>a.lusox?C.lusox:a.imagen||a.titulo),c=$('pista'
 const FLX=(a,h)=>{const p=C.lusox.precios,z=[1,2,3].map(n=>[n+(n===1?' par':' pares'),'$'+p[n]]);return `<div class="h1s lxz"><div class="w"><div><div class="lxl">${document.querySelector('#lusox .lxl').innerHTML}</div><h2>${esc(a.titulo)}</h2><p class="l">${esc(a.texto||'')}</p><div class="pz" role="img" aria-label="${z.map(x=>x.join(' ')).join(', ')}">${z.map(x=>`<span>${x[0]}<b>${x[1]}</b></span>`).join('')}</div><a class="lxb" href="${h}">${esc(a.boton||'Ver calcetas')}</a></div><div class="lxk"><img src="lusox/blancas.webp" width="893" height="996" alt="Calcetas LUSOX blancas"><img src="lusox/negras.webp" width="898" height="988" alt="Calcetas LUSOX negras"></div></div></div>`};
 {c.insertAdjacentHTML('beforeend',A.map(a=>{const h=esc(a.liga||'#catalogo');return a.lusox?FLX(a,h):a.imagen
     ?`<a class="pr fl${a.imagenPc?' an':''}" href="${h}">${[['fo',''],['fi',a.descripcion||'Promoción']].map(([k,alt])=>`<picture>${a.imagenPc?`<source media="(min-width:761px)" srcset="${esc(a.imagenPc)}">`:''}<img class="${k}" src="${esc(a.imagen)}" alt="${esc(alt)}"></picture>`).join('')}${a.boton?`<span class="b fb">${esc(a.boton)}</span>`:''}</a>`
-    :`<div class="h1s ${a.fondo==='azul'?'azu':''}"><div class="w"><div><p class="ey">${esc(a.ceja||'LUAF Jerseys')}</p><h2>${esc(a.titulo)}${a.resalta?`<br><span class="az">${esc(a.resalta)}</span>`:''}</h2>${a.etiqueta?`<span class="of"><i>${esc(a.etiqueta)}</i></span>`:''}${a.texto?`<p class="l">${esc(a.texto)}</p>`:''}<div class="dos"><a class="b z" href="${h}">${esc(a.boton||'Ver jerseys')}</a></div></div><div class="ab3 ${a.mapa?'mapa':a.sello?'se':''}">${a.mapa?MAPA:''}${(a.jerseys||[]).filter(f=>por.has(f)).slice(0,3).map(f=>{const p=por.get(f);return `<a href="#${f.toLowerCase()}" aria-label="Ver ${esc(p.e+' '+p.n)}">${img(p.f[0],p.e+' '+p.n)}${a.sello?`<b>${esc(a.sello)}</b>`:''}</a>`}).join('')}</div></div></div>`}).join(''));
+    :`<div class="h1s ${a.fondo==='azul'?'azu':''}${a.mapa?'':' din'}"><div class="w"><div><p class="ey">${esc(a.ceja||'LUAF Jerseys')}</p><h2>${esc(a.titulo)}${a.resalta?`<br><span class="az">${esc(a.resalta)}</span>`:''}</h2>${a.etiqueta?`<span class="of"><i>${esc(a.etiqueta)}</i></span>`:''}${a.texto?`<p class="l">${esc(a.texto)}</p>`:''}<div class="dos"><a class="b z" href="${h}">${esc(a.boton||'Ver jerseys')}</a></div></div><div class="ab3 ${a.mapa?'mapa':a.sello?'se':''}">${a.mapa?MAPA:''}${(a.jerseys||[]).filter(f=>por.has(f)).slice(0,3).map(f=>{const p=por.get(f);return `<a href="#${f.toLowerCase()}" aria-label="Ver ${esc(p.e+' '+p.n)}">${img(p.f[0],p.e+' '+p.n)}${a.sello?`<b>${esc(a.sello)}</b>`:''}</a>`}).join('')}</div></div></div>`}).join(''));
   mira(c);
   const N=A.length+1,cual=()=>Math.round(c.scrollLeft/(c.clientWidth||1)),quieto=matchMedia('(prefers-reduced-motion:reduce)').matches;
   let pausa=quieto,encima=false,rel;
