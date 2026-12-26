@@ -235,6 +235,38 @@ fieldset{border:0;margin:0;padding:0}legend{padding:0;font-weight:700;margin-bot
 #lista{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.tx{padding:10px}.tx .d{font-size:14px}.tx .p{font-size:15px}.et{left:8px;top:8px;padding:2px 8px}
 #lista .wz{margin:0 6px 8px;padding:6px;gap:5px;font-size:13px}#lista .wz img{width:24px;height:24px}
 .pg{grid-template-columns:minmax(0,1fr)}.inf{padding:20px}}
+/* LUSOX: linea grafica propia (tinta, crema, hueso, un bloque azul, Barlow, puntos de agarre) */
+@font-face{font-family:"Barlow Condensed";src:url(lusox/BarlowCondensed-BlackItalic.woff2) format("woff2");font-weight:900;font-style:italic;font-display:swap}
+@font-face{font-family:"Barlow Condensed";src:url(lusox/BarlowCondensed-Bold.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"Barlow";src:url(lusox/Barlow-Medium.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Barlow";src:url(lusox/Barlow-Bold.woff2) format("woff2");font-weight:700;font-display:swap}
+body:not(.vlus) #lusox,.vlus main>:not(#lusox),.vlus .avi,.vlus #flota{display:none}
+#lusox{--ti:#0F1115;--cr:#F6E8A6;--hu:#FAF8F0;color:var(--ti);font:500 18px/1.4 "Barlow",system-ui,sans-serif}
+#lusox h1,#lusox h2,#lusox h3,#lusox .t{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-style:italic;font-weight:900;text-transform:uppercase;line-height:.9;margin:0}
+#lusox h1{font-size:clamp(64px,9vw,128px);color:var(--cr)}#lusox h2{font-size:clamp(52px,7vw,96px)}#lusox h3{font-size:36px}
+#lusox section{padding-block:clamp(48px,6vw,80px);overflow:hidden}
+#lusox :focus-visible{outline-color:#039ED9;outline-offset:3px}
+.lxb{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:10px 28px;border:0;background:var(--cr);color:var(--ti);font:700 22px/1.1 "Barlow Condensed","Arial Narrow",sans-serif;text-decoration:none;text-align:center}
+.lxh{background:var(--ti);color:var(--hu)}.lxh .w,.lxp .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center}
+.lxl{display:flex;align-items:flex-end;gap:20px;margin-bottom:40px}.lxl .lo{width:min(300px,62%);height:auto;display:block}
+.lxy{display:flex;align-items:center;gap:8px;color:var(--cr);font:700 22px/1 "Barlow Condensed","Arial Narrow",sans-serif}.lxy svg{width:52px;height:auto;fill:var(--hu)}
+.lxh p.l{margin:20px 0 28px;max-width:34ch;font-size:20px}
+.lxf{position:relative;display:grid;place-items:center;isolation:isolate}.lxf::before{content:"";position:absolute;z-index:-1;inset:-120px 22%;background:#039ED9;transform:skewX(-12deg)}
+.lxf img{width:min(480px,88%);height:auto;display:block;filter:drop-shadow(0 26px 30px rgba(0,0,0,.35))}
+.lxg{height:64px;background:var(--ti) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='32'%3E%3Cg fill='%23F6E8A6' transform='translate(5 0) skewX(-12)'%3E%3Crect x='4' y='3' width='20' height='11' rx='3.500'/%3E%3Crect x='32' y='19' width='20' height='11' rx='3.500'/%3E%3C/g%3E%3C/svg%3E") 0 0/56px 32px}
+.lxp{background:var(--hu)}.lxp .lxf{order:-1}.lxp .lxf::before{background:var(--cr)}
+.lxp ul{list-style:none;margin:32px 0 0;padding:0;display:grid;gap:24px}.lxp li p{margin-top:4px}
+.lxc{background:var(--cr)}.lxc .g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;margin-top:36px;align-items:start}
+.lxr{list-style:none;margin:0;padding:0}.lxr li{display:flex;align-items:center;justify-content:space-between;gap:16px;border-top:4px solid var(--ti);padding:18px 0}.lxr strong{display:block;font-weight:700}
+.lxr .t{font-size:clamp(40px,5vw,60px)}.lxr .t.m{font-size:clamp(60px,8vw,104px)}
+.lxo{background:var(--ti);color:var(--hu);padding:28px}.lxo h3{color:var(--cr);margin-bottom:12px}
+.lxo .c{display:grid;grid-template-columns:72px 1fr auto;gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid #3A3D45}.lxo .c span.i{display:grid;place-items:center;height:80px;background:var(--hu)}.lxo .c img{width:62px;height:auto;display:block}.lxo .c.bl span.i{background:#1B1E25}
+.lxo .c strong{font:700 24px/1.1 "Barlow Condensed","Arial Narrow",sans-serif}
+.lxn{display:flex;align-items:center}.lxn button{width:46px;height:46px;border:2px solid var(--cr);background:none;color:var(--cr);font:700 24px/1 "Barlow",sans-serif}.lxn button:disabled{opacity:.35;cursor:default}.lxn b{min-width:42px;text-align:center;font-size:20px}
+.lxt{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:20px 0}.lxt .t{font-size:64px;color:var(--cr)}
+.lxo .lxb{width:100%}.lxo .lxb[aria-disabled=true]{opacity:.45}.lxo .lxb img{width:30px;height:30px}.lxo small{display:block;margin-top:12px;font-size:15px}
+.lxe{background:var(--ti);color:var(--hu)}.lxe h2{color:var(--cr);font-size:clamp(44px,5.5vw,72px)!important}.lxe .g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;margin-top:28px}.lxe h3{color:var(--cr);margin-bottom:8px!important}.lxe a{color:var(--cr)}
+@media(max-width:760px){.lxh .w,.lxp .w,.lxc .g,.lxe .g{grid-template-columns:minmax(0,1fr)}.lxh .w,.lxp .w{gap:36px}.lxl{margin-bottom:28px}.lxf img{width:min(340px,82%)}.lxf::before{inset:-24px 24%}.lxo{margin-inline:-16px;padding:28px 16px}.lxg{height:32px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
@@ -325,10 +357,37 @@ fieldset{border:0;margin:0;padding:0}legend{padding:0;font-weight:700;margin-bot
 <span class="b spw"><img src="whatsapp.png" alt="" width="28" height="28">Mándanos un mensaje</span></span>
 <img class="spf" src="promos/sobre-pedido.jpg" width="1000" height="754" loading="lazy" alt="">
 </a></div></section>
+<div id="lusox" hidden>
+<section class="lxh"><div class="w"><div>
+<div class="lxl"><svg class="lo" viewBox="0 -12 2563 724" role="img" aria-label="LUSOX" fill="#F6E8A6"><path d="M9.4 685.0 154.8 15.0Q156.4 8.0 161.3 4.0Q166.2 0.0 172.2 0.0H326.2Q332.2 0.0 335.3 4.0Q338.4 8.0 336.8 15.0L224.7 534.0Q222.2 539.0 228.2 539.0H418.2Q425.2 539.0 428.3 543.0Q431.5 547.0 429.8 554.0L401.4 685.0Q397.0 700.0 383.0 700.0H20.0Q14.0 700.0 10.9 696.0Q7.8 692.0 9.4 685.0Z"></path><path d="M490.4 527.0Q491.4 516.0 495.7 492.0L599.8 15.0Q601.4 8.0 606.3 4.0Q611.2 0.0 617.2 0.0H771.2Q777.2 0.0 780.3 4.0Q783.4 8.0 781.8 15.0L675.0 510.0Q671.4 527.0 676.4 537.0Q681.5 547.0 694.5 547.0Q707.5 547.0 716.9 537.0Q726.4 527.0 730.0 510.0L837.8 15.0Q839.4 8.0 843.8 4.0Q848.2 0.0 855.2 0.0H1008.2Q1015.2 0.0 1018.3 4.0Q1021.4 8.0 1019.8 15.0L915.7 492.0Q901.6 556.0 865.0 605.0Q828.3 654.0 774.8 681.0Q721.2 708.0 659.2 708.0Q573.2 708.0 527.9 659.0Q482.5 610.0 490.4 527.0Z"></path><path d="M964.7 545.0Q965.3 538.0 969.0 520.0L976.0 489.0Q977.6 482.0 982.5 478.0Q987.4 474.0 993.4 474.0H1145.4Q1151.4 474.0 1154.5 478.0Q1157.6 482.0 1156.0 489.0L1151.9 511.0Q1148.4 527.0 1153.4 537.0Q1158.5 547.0 1170.5 547.0Q1183.5 547.0 1193.5 536.0Q1203.5 525.0 1205.1 509.0Q1206.5 494.0 1193.5 478.0Q1180.5 462.0 1142.6 429.0Q1105.7 396.0 1082.2 370.5Q1058.6 345.0 1043.1 307.5Q1027.7 270.0 1032.2 222.0Q1033.0 213.0 1037.1 191.0Q1056.5 102.0 1124.7 47.0Q1192.9 -8.0 1286.9 -8.0Q1372.9 -8.0 1418.1 38.0Q1463.2 84.0 1455.9 162.0Q1455.0 171.0 1451.1 191.0L1446.0 213.0Q1444.4 220.0 1439.5 224.0Q1434.6 228.0 1428.6 228.0H1277.6Q1271.6 228.0 1268.5 224.0Q1265.4 220.0 1267.0 213.0L1272.5 187.0Q1274.9 172.0 1269.3 162.5Q1263.7 153.0 1251.7 153.0Q1237.7 153.0 1227.6 165.0Q1217.5 177.0 1215.6 197.0Q1214.0 214.0 1226.3 232.0Q1238.6 250.0 1273.5 282.0Q1320.5 325.0 1345.0 351.5Q1369.4 378.0 1382.0 409.5Q1394.5 441.0 1390.7 481.0Q1390.0 489.0 1386.1 509.0Q1365.5 600.0 1296.8 654.0Q1228.2 708.0 1135.2 708.0Q1049.2 708.0 1003.5 663.5Q957.7 619.0 964.7 545.0Z"></path><path d="M1430.3 528.0Q1431.2 518.0 1435.5 494.0L1498.7 206.0Q1520.0 108.0 1591.0 50.0Q1661.9 -8.0 1759.9 -8.0Q1847.9 -8.0 1894.9 40.5Q1941.8 89.0 1933.9 172.0Q1933.0 182.0 1928.7 206.0L1866.5 494.0Q1845.2 592.0 1773.7 650.0Q1702.2 708.0 1604.2 708.0Q1515.2 708.0 1468.8 659.5Q1422.4 611.0 1430.3 528.0ZM1682.7 502.0 1748.5 198.0Q1752.5 177.0 1746.6 165.0Q1740.7 153.0 1725.7 153.0Q1709.7 153.0 1698.1 165.0Q1686.5 177.0 1682.5 198.0L1616.7 502.0Q1615.3 506.0 1614.7 513.0Q1613.2 529.0 1619.8 538.0Q1626.5 547.0 1639.5 547.0Q1654.5 547.0 1666.1 535.0Q1677.7 523.0 1682.7 502.0Z"></path><g transform="matrix(1 0 -0.2126 1 148.8 0)"><rect x="1858.8" y="7.0" width="143.1" height="126.0" rx="37.8"></rect><rect x="2262.0" y="7.0" width="143.1" height="126.0" rx="37.8"></rect><rect x="1959.6" y="147.0" width="143.1" height="126.0" rx="37.8"></rect><rect x="2161.2" y="147.0" width="143.1" height="126.0" rx="37.8"></rect><rect x="2060.4" y="287.0" width="143.1" height="126.0" rx="37.8"></rect><rect x="1959.6" y="427.0" width="143.1" height="126.0" rx="37.8"></rect><rect x="2161.2" y="427.0" width="143.1" height="126.0" rx="37.8"></rect><rect x="1858.8" y="567.0" width="143.1" height="126.0" rx="37.8"></rect><rect x="2262.0" y="567.0" width="143.1" height="126.0" rx="37.8"></rect></g></svg><span class="lxy">by <svg viewBox="0 0 988.25 411.38" role="img" aria-label="LUAF"><use href="#iso"/></svg></span></div>
+<h1>Pisa firme.</h1>
+<p class="l">La línea de calcetas antiderrapantes para futbol de LUAF. El agarre ya tiene nombre.</p>
+<button class="lxb" id="lxir">Elegir mis pares</button>
+</div><div class="lxf"><img src="lusox/blancas.webp" width="893" height="996" alt="Par de calcetas LUSOX blancas con puntos de agarre negros y planta crema"></div></div></section>
+<div class="lxg" aria-hidden="true"></div>
+<section class="lxp"><div class="w"><div class="lxf"><img src="lusox/negras.webp" width="898" height="988" loading="lazy" alt="Par de calcetas LUSOX negras con puntos de agarre blancos y planta crema"></div><div>
+<h2>Agarre donde importa.</h2>
+<ul><li><h3>Agarre</h3><p>Puntos antiderrapantes en la planta y también atrás, en el tobillo.</p></li>
+<li><h3>Unitalla</h3><p>Una sola talla, sin complicarte.</p></li>
+<li><h3>Dos colores</h3><p>Negro y blanco. Combínalos.</p></li></ul>
+</div></div></section>
+<section class="lxc" id="lxc"><div class="w">
+<h2>Más pares,<br>mejor precio.</h2>
+<div class="g"><ul class="lxr" id="lxr"></ul>
+<div class="lxo"><h3>Arma tu pedido</h3><div id="lxs"></div>
+<div class="lxt" aria-live="polite"><div><strong id="lxq"></strong><br><span id="lxa"></span></div><span class="t" id="lxm"></span></div>
+<a class="lxb" id="lxw" target="_blank" rel="noopener"><img src="whatsapp.png" alt="">Pedir por WhatsApp</a>
+<small>Te confirmamos disponibilidad y entrega antes de que pagues.</small></div></div>
+</div></section>
+<section class="lxe"><div class="w"><h2>¿Dónde las recibes?</h2><div class="g">
+<div><h3>En Chihuahua</h3><p id="lxd"></p></div>
+<div><h3>Fuera de Chihuahua</h3><p>El envío de las calcetas se cotiza aparte. <a id="lxf" target="_blank" rel="noopener">Pregúntanos por WhatsApp</a>.</p></div>
+</div></div></section>
+</div>
 </main>
 
 <footer><div class="w"><div><svg viewBox="0 0 988.25 411.38" fill="#039ED9" role="img" aria-label="LUAF Jerseys"><use href="#iso"/></svg><p class="nota">Jerseys de NFL y futbol con envío gratis a todo México.</p></div>
-<div><p class="d">Jerseys</p><a href="#nfl">NFL</a><a href="#liga-mx">Liga MX</a><a href="#selecciones">Selecciones</a><a href="#europa">Clubes de Europa</a><a href="#retro">Retro</a></div>
+<div><p class="d">Jerseys</p><a href="#nfl">NFL</a><a href="#liga-mx">Liga MX</a><a href="#selecciones">Selecciones</a><a href="#europa">Clubes de Europa</a><a href="#retro">Retro</a><a href="#lusox" id="flx" hidden>Calcetas LUSOX</a></div>
 <div><p class="d">Ayuda</p><a href="#pasos">Cómo pedir</a><a href="#envios">Envíos y entregas</a><a href="#tallas">Guía de tallas</a><a id="fwa" href="https://wa.me/" target="_blank" rel="noopener">WhatsApp</a></div>
 <div><p class="d">Síguenos</p><a id="ig" href="https://www.instagram.com/luafjerseys_/">Instagram: @luafjerseys_</a></div></div></footer>
 <a id="flota" href="https://wa.me/" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp"><span>¿Dudas? Escríbenos</span><i><img src="whatsapp.png" alt="" width="46" height="46"></i></a>
@@ -416,7 +475,8 @@ function mas(){const t=document.createElement('template');
   mira(t.content);const nuevo=t.content.firstElementChild;$('lista').append(t.content);n+=24;$('mas').hidden=n>=hay.length;return nuevo}
 const pon=o=>{Object.assign(F,{d:'',g:'',e:'',v:'',a:'',t:'',q:''},o);equipos();filtra()};
 let yIni=0;const arriba=y=>scrollTo({top:y,behavior:'instant'});
-const vista=cat=>{const b=document.body.classList;if(cat&&!b.contains('vcat'))yIni=scrollY;b.toggle('vcat',cat)};
+const TIT=document.title,enL=()=>document.body.classList.contains('vlus');
+const vista=(cat,lus=false)=>{const b=document.body.classList;if((cat||lus)&&!b.contains('vcat')&&!enL())yIni=scrollY;b.toggle('vcat',cat);b.toggle('vlus',lus);document.title=lus?'LUSOX by LUAF | Calcetas antiderrapantes':TIT;marca()};
 const alCat=()=>{vista(true);arriba(0)};
 $('tabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;const t=TAB[b.dataset.i];F.d=t[1];F.g=t[2];F.e='';equipos();filtra()};
 for(const k of ['e','v','a','t'])$('f'+k).onchange=e=>{F[k]=e.target.value;filtra()};
@@ -453,6 +513,8 @@ const EQ=new Map(P.map(p=>[(p.d==='N'?'nfl-':'futbol-')+slug(p.e),p]));
 function ruta(){const h=location.hash.slice(1),c=h.toUpperCase();
   if(por.has(c)){abre(por.get(c));return}
   if($('prod').open)$('prod').close();
+  if(h==='lusox'&&C.lusox){pon({});vista(false,true);arriba(0);return}
+  if(enL()&&/^(tallas|pasos|envios)$/.test(h)){vista(false);$(h).scrollIntoView();return}
   if(!h||h==='inicio'){vista(false);pon({});arriba(h?0:yIni)}
   else if(h==='catalogo'){pon({});alCat()}
   else if(h==='nfl'||h==='futbol'){pon({d:h==='nfl'?'N':'F'});alCat()}
@@ -482,7 +544,7 @@ const M=[['NFL',()=>F.d==='N',(s)=>s.startsWith('nfl-'),[['nfl','Ver todo NFL']]
  ['Liga MX',()=>F.g==='Liga MX',es('Liga MX'),[['liga-mx','Ver toda la Liga MX']]],
  ['Selecciones',()=>F.g==='Selecciones',es('Selecciones'),[['selecciones','Ver todas las selecciones']]],
  ['Clubes',()=>['Europa','Américas','Resto del mundo'].includes(F.g),es('Europa','Américas','Resto del mundo'),[['europa','Ver todo Europa'],['americas','Ver todo Américas']]],
- ['Retro',()=>F.v==='Retro','retro'],['Mujer',()=>F.a==='M','mujer'],['Niños',()=>F.a==='N','ninos']];
+ ['Retro',()=>F.v==='Retro','retro'],['Mujer',()=>F.a==='M','mujer'],['Niños',()=>F.a==='N','ninos'],...(C.lusox?[['Lusox',enL,'lusox']]:[])];
 const men=$('men'),cab=$('cab'),ancho=matchMedia('(min-width:1181px)');
 men.innerHTML=M.map(([n,,f,v],i)=>typeof f==='string'?`<div class="mi"><a class="mt" href="#${f}">${n}</a></div>`
   :`<div class="mi"><button class="mt" aria-expanded="false" aria-controls="pan${i}">${n}${CH}</button><div class="pan" id="pan${i}" hidden><div><ul>${lig(f)}</ul>${v.length?`<div class="vts">${v.map(([h,x])=>`<a class="vt" href="#${h}">${x}</a>`).join('')}</div>`:''}</div></div></div>`).join('');
@@ -543,6 +605,20 @@ function abre(p){act=p;const L=p.s?p.s.split(' '):[];
 $('lista').onclick=e=>{const b=e.target.closest('[data-p]');if(b)abre(por.get(b.dataset.p))};
 $('prod').addEventListener('click',e=>{if(e.target.closest('a[href="#tallas"]'))$('prod').close()});
 for(const d of document.querySelectorAll('dialog'))d.addEventListener('click',e=>{if(e.target===d||e.target.closest('[data-c]'))d.close()});
+
+/* LUSOX: calcetas, se piden directo por WhatsApp. Precios y entregas en config.js */
+if(C.lusox){const X=C.lusox,pr=X.precios,COL=[['negras','Negras',''],['blancas','Blancas','bl']],Q={negras:1,blancas:0};
+$('lusox').hidden=$('flx').hidden=false;
+const pares=n=>n+(n===1?' par':' pares'),cuesta=n=>Math.floor(n/3)*pr[3]+(n%3?pr[n%3]:0),aho=n=>n*pr[1]-cuesta(n);
+$('lxr').innerHTML=[1,2,3].map(n=>`<li><div><span class="t">${pares(n)}</span><strong>${n===1?'Negro o blanco':'Ahorras $'+aho(n)}</strong></div><span class="t m">$${pr[n]}</span></li>`).join('');
+$('lxs').innerHTML=COL.map(([k,n,c])=>`<div class="c ${c}"><span class="i"><img src="lusox/${k}.webp" alt="" loading="lazy"></span><strong>${n}</strong><div class="lxn"><button data-k="${k}" data-v="-1" aria-label="Quitar un par de ${n.toLowerCase()}">−</button><b id="lx-${k}"></b><button data-k="${k}" data-v="1" aria-label="Agregar un par de ${n.toLowerCase()}">+</button></div></div>`).join('');
+const pin=()=>{const n=Q.negras+Q.blancas;for(const [k] of COL){$('lx-'+k).textContent=Q[k];$('lxs').querySelector(`[data-k=${k}][data-v="-1"]`).disabled=!Q[k]}
+  $('lxq').textContent=n?pares(n):'Elige tus pares';$('lxa').textContent=n&&aho(n)?'Ahorras $'+aho(n):'';$('lxm').textContent='$'+cuesta(n);
+  const w=$('lxw');w.setAttribute('aria-disabled',!n);if(n)w.href='https://wa.me/'+tel+'?text='+encodeURIComponent('Hola LUAF, quiero calcetas LUSOX:\n\n'+COL.filter(([k])=>Q[k]).map(([k,m])=>m+': '+pares(Q[k])).join('\n')+'\n\nTotal: '+din(cuesta(n))+'\n\n¿Me confirmas disponibilidad y entrega?');else w.removeAttribute('href')};
+$('lxs').onclick=e=>{const b=e.target.closest('button');if(b){Q[b.dataset.k]=Math.max(0,Q[b.dataset.k]+ +b.dataset.v);pin()}};
+$('lxir').onclick=()=>$('lxc').scrollIntoView();
+$('lxd').textContent='Entregas en '+X.entregas+'.';$('lxf').href='https://wa.me/'+tel+'?text='+encodeURIComponent('Hola LUAF, quiero calcetas LUSOX y estoy fuera de Chihuahua. ¿Cuánto cuesta el envío?');
+pin()}
 
 /* pedido */
 /* talla maxima: 2XL en NFL y 4XL en futbol */

@@ -66,6 +66,13 @@ window.LUAF = {
     }
   ],
 
+  // Calcetas LUSOX: precio total por 1, 2 y 3 pares, y puntos de entrega.
+  // Con lusox: null se esconde el apartado.
+  lusox: {
+    precios: { 1: 89, 2: 150, 3: 199 },
+    entregas: "Ángel (Centro) y Alsuper Reliz"
+  },
+
   // Portada: categorías con foto. "foto" es el código de un jersey.
   categorias: [
     { nombre: "NFL", liga: "#nfl", foto: "N080" },
