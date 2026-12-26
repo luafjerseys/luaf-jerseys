@@ -478,11 +478,10 @@ const tot=new Map;for(const p of P){const s=(p.d==='N'?'nfl-':'futbol-')+slug(p.
 const lig=(f)=>MFOTO.filter(s=>(tot.has(s)||jug.has(s))&&f(s,tot.get(s))).map(s=>{const [n,c,q]=tot.get(s)||jug.get(s),i=ESC.indexOf(jug.has(s)?q:s);
   return `<li><a href="#${s}">${i<0?`<i class="sin" aria-hidden="true">${esc(n.split(/[ -]/).map(x=>x[0]).join("").slice(0,2).toUpperCase())}</i>`:`<i style="background-position:${i%10/9*100}% ${Math.floor(i/10)/8*100}%"></i>`}<span>${esc(n)}<small>${c}</small></span></a></li>`}).join('');
 const es=(...g)=>(s,t)=>s.startsWith('futbol-')&&t&&g.includes(t[2]);
-const M=[['NFL',()=>F.d==='N'&&!F.q,(s)=>s.startsWith('nfl-'),[['nfl','Ver todo NFL']]],
+const M=[['NFL',()=>F.d==='N',(s)=>s.startsWith('nfl-'),[['nfl','Ver todo NFL']]],
  ['Liga MX',()=>F.g==='Liga MX',es('Liga MX'),[['liga-mx','Ver toda la Liga MX']]],
  ['Selecciones',()=>F.g==='Selecciones',es('Selecciones'),[['selecciones','Ver todas las selecciones']]],
  ['Clubes',()=>['Europa','Américas','Resto del mundo'].includes(F.g),es('Europa','Américas','Resto del mundo'),[['europa','Ver todo Europa'],['americas','Ver todo Américas']]],
- ['Jugadores',()=>F.d==='N'&&!!F.q,(s)=>s.startsWith('jugador-'),[]],
  ['Retro',()=>F.v==='Retro','retro'],['Mujer',()=>F.a==='M','mujer'],['Niños',()=>F.a==='N','ninos']];
 const men=$('men'),cab=$('cab'),ancho=matchMedia('(min-width:1181px)');
 men.innerHTML=M.map(([n,,f,v],i)=>typeof f==='string'?`<div class="mi"><a class="mt" href="#${f}">${n}</a></div>`
