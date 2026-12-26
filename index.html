@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<title>LUAF Jerseys</title>
+<meta name="claude:search" content="Catálogo en línea de LUAF Jerseys con jerseys de NFL y de futbol: Liga MX, selecciones, clubes de Europa y retro. Se busca por equipo o jugador, se filtra por versión y para quién es, se eligen tallas y el pedido se arma como mensaje de WhatsApp. Tienda, storefront, lookbook en azul, negro y blanco con tipografía deportiva ancha.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+@font-face{font-family:"Saira";src:url(Saira-Variable.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Saira Expanded";src:url(SairaExpanded-Variable.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{color-scheme:light dark;--azul:#039ED9;
+--bg:light-dark(#fff,#000);--alt:light-dark(#F1F1F1,#161616);--ink:light-dark(#0A0A0A,#fff);--mut:light-dark(#5A5A5A,#A6A6A6);
+--line:light-dark(#E2E2E2,#2A2A2A);--deep:light-dark(#0270A0,#4FC3F0);--tint:light-dark(#E3F4FB,#062A3A);--inv:light-dark(#000,#fff);--invt:light-dark(#fff,#000);
+--e1:0 1px 2px rgba(10,10,10,.06),0 1px 3px rgba(10,10,10,.10);--e2:0 2px 4px rgba(10,10,10,.06),0 4px 8px rgba(10,10,10,.08)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-padding-top:76px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 "Saira",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.d{font-family:"Saira Expanded","Saira",system-ui,sans-serif;text-transform:uppercase;font-weight:900;line-height:1.02;margin:0;text-wrap:balance}
+h2{font-size:clamp(26px,4.4vw,42px)}
+p{margin:0}
+.w{width:min(1240px,100% - 32px);margin-inline:auto}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:var(--deep)}
+:focus-visible{outline:3px solid var(--azul);outline-offset:2px}
+.b{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:10px 22px;border:0;border-radius:999px;background:var(--inv);color:var(--invt);font:800 15px/1.1 "Saira Expanded","Saira",sans-serif;text-transform:uppercase;text-decoration:none;text-align:center}
+.b.o{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+.b.z{background:var(--azul);color:#000;box-shadow:0 8px 24px rgba(3,158,217,.35)}
+.b:disabled{opacity:.45;cursor:default;box-shadow:none}
+
+header{position:sticky;top:0;z-index:10;background:#000;color:#fff}
+header .w{display:flex;align-items:center;gap:8px;min-height:64px}
+header a{color:#fff;text-decoration:none;font-weight:600;padding:12px 10px;white-space:nowrap}
+.logo{display:flex;align-items:center;gap:10px;padding-left:0;margin-right:auto;font:900 17px/1 "Saira Expanded","Saira",sans-serif}
+.logo svg{width:52px;height:auto;flex:none}
+#abrir{min-height:44px;padding:8px 16px;background:var(--azul);color:#000}
+#num{display:inline-grid;place-items:center;min-width:24px;height:24px;padding:0 6px;border-radius:99px;background:#000;color:#fff;font:700 13px/1 "Saira",sans-serif}
+
+.hero{background:var(--azul);color:#000;position:relative;overflow:hidden}
+.hero::before,.hero::after{content:"";position:absolute;border-radius:999px;transform:rotate(-45deg);pointer-events:none}
+.hero::before{width:760px;height:170px;background:#000;right:-250px;top:60px}
+.hero::after{width:620px;height:110px;background:#fff;opacity:.2;right:-60px;bottom:-60px}
+.hero .w{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:40px;align-items:center;padding-block:56px}
+.hero h1{font-size:clamp(38px,6.2vw,80px);line-height:.94;color:#fff}
+.hero p{font-size:18px;font-weight:600;margin:18px 0 24px;max-width:34em}
+.busca{display:flex;background:#fff;color:#0A0A0A;border-radius:999px;padding:6px;max-width:520px}
+.busca input{flex:1;border:0;background:none;padding:0 18px;min-height:48px;outline:0;color:#0A0A0A}
+.busca input::placeholder{color:#5A5A5A}
+.busca:focus-within{outline:3px solid #000;outline-offset:2px}
+.busca .b{background:#000;color:#fff}
+.dos{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.dos .b{background:#000;color:#fff}.dos .b+.b{background:#fff;color:#000}
+.fotos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.fotos a{display:block;border-radius:24px;overflow:hidden;background:#F1F1F1;box-shadow:0 24px 48px rgba(10,10,10,.25)}
+.fotos a:first-child{grid-column:1/-1}
+.fotos img{display:block;width:100%;aspect-ratio:1;object-fit:cover}
+.fotos a:first-child img{aspect-ratio:16/10;object-position:50% 42%}
+
+section{padding-block:56px}
+.equipos{background:#000;color:#fff}
+.equipos .w{display:grid;gap:32px}
+.equipos h2{font-size:clamp(22px,3vw,30px)}
+.tira{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.tira button{min-height:44px;padding:8px 16px;border:1px solid #444;border-radius:999px;background:#161616;color:#fff;font-weight:600}
+.tira button:hover{background:var(--azul);border-color:var(--azul);color:#000}
+.tira small{color:#A6A6A6;font-size:13px;margin-left:4px}.tira button:hover small{color:#000}
+
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0 14px}
+.tabs button{min-height:48px;padding:8px 20px;border:0;border-radius:6px;transform:skewX(-12deg);background:var(--alt);color:var(--ink);font:800 15px/1 "Saira Expanded","Saira",sans-serif;text-transform:uppercase}
+.tabs span{display:block;transform:skewX(12deg)}
+.tabs [aria-pressed=true]{background:var(--azul);color:#000}
+.filtros{display:grid;grid-template-columns:2fr repeat(4,1fr);gap:10px}
+.filtros label,.campo{display:grid;gap:4px;font-size:14px;font-weight:600;color:var(--mut)}
+.filtros input,.filtros select,.campo input,.campo textarea{width:100%;min-height:48px;padding:8px 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font-size:16px;font-weight:400}
+.estado{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;min-height:44px;margin:14px 0;color:var(--mut)}
+.link{border:0;background:none;color:var(--deep);font-weight:700;text-decoration:underline;min-height:44px;padding:0 4px}
+#lista{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;list-style:none;margin:0;padding:0}
+#lista button{display:flex;flex-direction:column;width:100%;height:100%;padding:0;text-align:left;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--bg);box-shadow:var(--e1);transition:box-shadow .15s,transform .15s}
+#lista button:hover{box-shadow:var(--e2);transform:translateY(-2px)}
+.ph{display:block;position:relative;width:100%;aspect-ratio:1;background:#F1F1F1;overflow:hidden}
+.ph img{width:100%;height:100%;object-fit:cover;object-position:50% 0;display:block}
+.et{position:absolute;left:12px;top:12px;transform:skewX(-12deg);background:#000;color:#fff;border-radius:4px;font-weight:700;font-size:13px;padding:3px 10px}
+.et i{display:block;transform:skewX(12deg);font-style:normal}
+.tx{display:flex;flex-direction:column;gap:4px;padding:14px;flex:1;width:100%}
+.tx .d{font-size:16px;font-weight:800;line-height:1.12;overflow-wrap:anywhere}
+.tx .m{color:var(--mut);font-size:14px;line-height:1.35}
+.tx .p{margin-top:auto;padding-top:8px;font:900 18px/1 "Saira Expanded","Saira",sans-serif;color:var(--deep)}
+.mas{display:flex;justify-content:center;margin-top:28px}
+.vacio{padding:48px 0;text-align:center}.vacio .d{font-size:22px;margin-bottom:8px}
+
+.pasos{background:var(--tint)}
+.pasos ol{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin:24px 0 0;padding:0;list-style:none}
+.pasos .d{font-size:19px;margin-bottom:8px}
+.guia{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px;margin-top:24px}
+table{width:100%;border-collapse:collapse;margin:12px 0}
+th,td{padding:10px 6px;text-align:left;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+th{font-size:14px;color:var(--mut)}td:first-child{font-weight:800}
+.nota{color:var(--mut);font-size:15px;max-width:60ch}
+footer{background:#000;color:#fff;padding-block:40px}
+footer .w{display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between}
+footer svg{width:120px;height:auto}footer a{color:#fff;display:inline-block;padding:12px 0}
+
+dialog{border:0;padding:0;background:var(--bg);color:var(--ink);box-shadow:0 8px 16px rgba(10,10,10,.08),0 24px 48px rgba(10,10,10,.14)}
+dialog::backdrop{background:rgba(0,0,0,.65)}
+#prod{width:min(960px,100% - 24px);max-height:calc(100dvh - 24px);border-radius:24px;overflow:auto}
+.x{position:absolute;top:12px;right:12px;z-index:3;width:44px;height:44px;border:0;border-radius:99px;background:#000;color:#fff;font-size:24px;line-height:1}
+.pg{display:grid;grid-template-columns:1.1fr 1fr}
+.gal{background:#F1F1F1;position:relative}
+.car{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;height:100%}
+.car>div{flex:0 0 100%;scroll-snap-align:start;aspect-ratio:1;display:grid;place-items:center}
+.car img{width:100%;height:100%;object-fit:contain}
+.gal nav{position:absolute;inset:auto 12px 12px;display:flex;justify-content:center;align-items:center;gap:10px}
+.gal nav button{width:44px;height:44px;border:0;border-radius:99px;background:#000;color:#fff;font-size:20px}
+.gal nav span{background:#000;color:#fff;border-radius:99px;padding:4px 12px;font-size:14px}
+.inf{padding:28px;display:flex;flex-direction:column;gap:16px}
+.inf h2{font-size:clamp(22px,3vw,28px);padding-right:44px}
+.inf dl{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;margin:0}.inf dt{color:var(--mut)}.inf dd{margin:0;font-weight:600}
+.inf .p{font:900 26px/1 "Saira Expanded","Saira",sans-serif;color:var(--deep)}
+fieldset{border:0;margin:0;padding:0}legend{padding:0;font-weight:700;margin-bottom:8px}
+.ta{display:flex;flex-wrap:wrap;gap:8px}
+.ta label{position:relative}.ta input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.ta span{display:grid;place-items:center;min-width:50px;min-height:46px;padding:0 12px;border:2px solid var(--line);border-radius:12px;font-weight:700}
+.ta input:checked+span{background:var(--azul);border-color:var(--azul);color:#000}.ta input:focus-visible+span{outline:3px solid var(--ink);outline-offset:2px}
+.chk{display:flex;align-items:center;gap:10px;min-height:44px;font-weight:700;cursor:pointer}.chk input{width:24px;height:24px;margin:0;accent-color:var(--azul);flex:none}
+.dor{display:grid;grid-template-columns:2fr 1fr;gap:10px;margin-top:-6px}
+.err{color:light-dark(#B3261E,#FF9A92);font-weight:600;min-height:1.5em}
+#cesta{margin:0 0 0 auto;width:min(460px,100%);height:100dvh;max-height:100dvh;max-width:100%;overflow:auto}
+.ce{padding:24px;display:flex;flex-direction:column;gap:18px;min-height:100%}
+.ce ul{list-style:none;margin:0;padding:0}
+.ce li{display:grid;grid-template-columns:76px 1fr;gap:14px;padding:14px 0;border-bottom:1px solid var(--line)}
+.ce li .ph{border-radius:8px;height:76px}
+.ce li strong{display:block;line-height:1.25}
+.cant{display:flex;align-items:center;gap:6px;margin-top:6px}
+.cant button:not(.link){width:44px;height:44px;border:1px solid var(--line);border-radius:12px;background:var(--bg);font-size:20px}
+.cant b{min-width:28px;text-align:center}.cant .link{margin-left:auto}
+.fin{display:grid;gap:10px;margin-top:auto}
+#av{position:fixed;left:50%;bottom:20px;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#000;color:#fff;border:1px solid #444;border-radius:99px;padding:12px 22px;font-weight:700;z-index:20;transition:.2s;max-width:calc(100% - 32px)}
+#av.on{opacity:1;transform:translate(-50%,0)}
+@media(max-width:1000px){#lista{grid-template-columns:repeat(3,minmax(0,1fr))}.filtros{grid-template-columns:repeat(2,minmax(0,1fr))}.filtros label:first-child{grid-column:1/-1}}
+@media(max-width:760px){
+.hero .w{grid-template-columns:minmax(0,1fr);gap:28px;padding-block:32px 40px}.hero::before{top:auto;bottom:24px;height:110px;right:-420px}.tabs{flex-wrap:nowrap;overflow-x:auto;margin-inline:-16px;padding:0 22px 6px;scrollbar-width:none}.tabs button{flex:none}.equipos .tira{scrollbar-width:none}
+.fotos{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.fotos a{border-radius:12px}.fotos a:first-child{grid-column:auto}.fotos a:first-child img{aspect-ratio:1}
+header .n{display:none}.pasos ol,.guia{grid-template-columns:minmax(0,1fr)}section{padding-block:40px}
+#lista{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.tx{padding:10px}.tx .d{font-size:14px}.tx .p{font-size:15px}.et{left:8px;top:8px;padding:2px 8px}
+.pg{grid-template-columns:minmax(0,1fr)}.inf{padding:20px}.busca .b{padding-inline:16px}
+.equipos .tira{flex-wrap:nowrap;overflow-x:auto;margin-inline:-16px;padding-inline:16px}.tira button{flex:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="iso" viewBox="0 0 988.25 411.38"><path d="M520.712 411.349L113.833 411.349A113.706 113.706 0 0 1 29.236 221.666L185.922 47.202A72.715 72.715 0 0 1 307.376 123.189L240.585 287.373A55.66 55.66 0 0 0 292.142 364.006L336.098 364.006A53.953 53.953 0 0 0 378.716 343.138L445.311 257.356A95.456 95.456 0 1 1 520.712 411.349ZM467.571 0.117L874.45 0.117A113.706 113.706 0 0 1 959.047 189.8L802.361 364.263A72.715 72.715 0 0 1 680.907 288.277L747.697 124.093A55.66 55.66 0 0 0 696.141 47.46L652.185 47.46A53.953 53.953 0 0 0 609.567 68.328L542.972 154.109A95.456 95.456 0 1 1 467.571 0.117Z"/></symbol></svg>
+
+<header><div class="w">
+<a class="logo" href="#inicio" aria-label="LUAF Jerseys, inicio"><svg viewBox="0 0 988.25 411.38" fill="#039ED9"><use href="#iso"/></svg>LUAF</a>
+<a class="n" href="#nfl">NFL</a><a class="n" href="#futbol">Futbol</a><a class="n" href="#tallas">Tallas</a>
+<button class="b" id="abrir">Mi pedido <span id="num">0</span></button>
+</div></header>
+
+<main id="inicio">
+<div class="hero"><div class="w">
+<div>
+<h1>Ponte la de tu equipo.</h1>
+<p>NFL, Liga MX, selecciones, clubes de Europa y retro. Elige tu jersey y tu talla, y mándanos el pedido por WhatsApp. El envío es gratis.</p>
+<form class="busca" id="fbusca" role="search"><input id="q0" type="search" placeholder="Equipo o jugador" aria-label="Busca por equipo o jugador" autocomplete="off"><button class="b">Buscar</button></form>
+<div class="dos"><a class="b" href="#nfl">Ver NFL</a><a class="b" href="#futbol">Ver futbol</a></div>
+</div>
+<div class="fotos">
+<a href="#nfl" aria-label="Ver jerseys de NFL"><img src="portada-1.jpg" alt="Jersey negro de San Francisco 49ers con el número 54"></a>
+<a href="#futbol-mexico" aria-label="Ver jerseys de México"><img src="portada-2.jpg" alt="Jersey verde de la selección de México"></a>
+<a href="#futbol-chivas" aria-label="Ver jerseys de Chivas"><img src="portada-3.jpg" alt="Jersey de Chivas a rayas rojas y blancas"></a>
+</div></div></div>
+
+<section class="equipos"><div class="w">
+<div><h2>Equipos NFL</h2><div class="tira" id="tn"></div></div>
+<div><h2>Liga MX</h2><div class="tira" id="tm"></div></div>
+<div><h2>Los más grandes del futbol</h2><div class="tira" id="tf"></div></div>
+</div></section>
+
+<section id="catalogo"><div class="w">
+<h2>Todo el catálogo</h2>
+<div class="tabs" id="tabs"></div>
+<div class="filtros">
+<label>Buscar<input id="q" type="search" placeholder="Ej. Mahomes, América, retro" autocomplete="off"></label>
+<label>Equipo<select id="fe"></select></label>
+<label>Versión<select id="fv"><option value="">Todas</option><option>Jugador</option><option>Fan</option><option>Retro</option></select></label>
+<label>Para<select id="fa"><option value="">Todos</option><option value="H">Hombre</option><option value="M">Mujer</option><option value="N">Niños y juvenil</option></select></label>
+<label>Tipo<select id="ft"><option value="">Todo</option><option value="c">Manga corta</option><option value="l">Manga larga</option><option value="p">Portero</option><option value="r">Chamarras y ropa</option></select></label>
+</div>
+<div class="estado"><span id="cuenta" aria-live="polite">Cargando catálogo…</span><button class="link" id="limpiar" hidden>Quitar filtros</button></div>
+<ul id="lista"></ul>
+<div class="vacio" id="vacio" hidden><p class="d">No lo encontramos.</p><p>Prueba con otro nombre o pregúntanos por WhatsApp.</p></div>
+<div class="mas"><button class="b o" id="mas" hidden>Ver más</button></div>
+</div></section>
+
+<section class="pasos"><div class="w">
+<h2>Así pides el tuyo</h2>
+<ol><li><p class="d">Elige</p><p>Busca tu equipo, abre el jersey y marca tu talla.</p></li>
+<li><p class="d">Arma tu pedido</p><p>Agrega los que quieras. En futbol puedes sumar el dorsal con tu nombre y número.</p></li>
+<li><p class="d">Mándalo</p><p>Se abre WhatsApp con tu lista. Ahí te confirmamos disponibilidad y entrega. El envío es gratis.</p></li></ol>
+</div></section>
+
+<section id="tallas"><div class="w">
+<h2>Encuentra tu talla</h2>
+<div class="guia">
+<div><h3>NFL hombre</h3><table><thead><tr><th>Talla</th><th>Largo</th><th>Pecho</th></tr></thead><tbody id="t1"></tbody></table>
+<p class="nota">Medidas en centímetros con el jersey extendido. El pecho va de axila a axila. Vienen amplios: si dudas, pide una talla menos.</p></div>
+<div><h3>Futbol versión jugador</h3><table><thead><tr><th>Talla</th><th>Largo</th><th>Pecho</th><th>Tu estatura</th></tr></thead><tbody id="t2"></tbody></table>
+<p class="nota">Medidas en centímetros, con 1 a 3 cm de diferencia posible. La versión jugador queda ajustada; la versión fan es más holgada. Para fan, retro, mujer y niños pregúntanos las medidas.</p></div>
+</div></div></section>
+</main>
+
+<footer><div class="w"><svg viewBox="0 0 988.25 411.38" fill="#fff" role="img" aria-label="LUAF"><use href="#iso"/></svg>
+<div><a id="ig" href="https://www.instagram.com/luafjerseys_/">Instagram: @luafjerseys_</a></div></div></footer>
+
+<dialog id="prod" aria-labelledby="pn"><button class="x" data-c aria-label="Cerrar">×</button><div class="pg"><div class="gal" id="gal"></div><div class="inf" id="inf"></div></div></dialog>
+<dialog id="cesta" aria-labelledby="ct"><button class="x" data-c aria-label="Cerrar">×</button><div class="ce">
+<h2 id="ct" style="font-size:26px">Mi pedido</h2>
+<ul id="items"></ul><p id="cv">Todavía no agregas jerseys. Elige el tuyo en el catálogo.</p>
+<label class="campo">Tu nombre<input id="cnombre" autocomplete="name"></label>
+<label class="campo">Nota (ciudad, dudas)<textarea id="cnota" rows="3"></textarea></label>
+<div class="fin"><p class="d" id="total" style="font-size:20px"></p><p id="eg" hidden><strong>Envío gratis</strong></p><a class="b z" id="wa" href="https://wa.me/">Enviar por WhatsApp</a><button class="b o" id="copiar">Copiar pedido</button><p class="nota" id="sinnum"></p></div>
+</div></dialog>
+<div id="av" role="status"></div>
+
+<script src="config.js"></script>
+<script src="catalogo.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i),C=window.LUAF,PR=20;
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pla=s=>String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+const slug=s=>pla(s).replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+const PARA={H:'Hombre',M:'Mujer',N:'Niños'};
+const oc=new Set(C.ocultar||[]);
+const ROPA=p=>!!p.t&&!/^(Sin mangas|Jersey|Playera|Vestido)/.test(p.t);
+const P=(window.CATALOGO||[]).filter(p=>!oc.has(p.c)&&!(C.ocultarRopa&&ROPA(p)));
+const por=new Map(P.map(p=>[p.c,p]));
+for(const p of P){
+  p.para=p.d==='N'&&p.a==='N'?'Juvenil':PARA[p.a];
+  p.tit=p.d==='N'?p.n:p.e+' '+p.n;
+  p.sub=p.d==='N'?[p.e,p.k].join(' · '):[p.y,p.v&&(p.v==='Retro'?'Retro':'Versión '+p.v.toLowerCase()),p.l&&'Manga larga'].filter(Boolean).join(' · ');
+  p.ropa=ROPA(p);
+  p.b=pla([p.e,p.n,p.k,p.y,p.v,p.g,p.para,p.l?'manga larga':'',p.t,p.c,p.d==='N'?'nfl':'futbol soccer'].join(' '));
+}
+
+/* precios */
+const precio=p=>{const x=C.precios||{};if(C.precioPorCodigo&&C.precioPorCodigo[p.c]!=null)return +C.precioPorCodigo[p.c];
+  const k=p.ropa?'ropa':p.d==='N'?({H:'nfl',M:'nflMujer',N:'nflJuvenil'})[p.a]:p.a==='N'?'ninos':p.a==='M'?'mujer':({Jugador:'jugador',Fan:'fan',Retro:'retro'})[p.v]||'fan';
+  return x[k]==null?null:+x[k]+(p.l?+x.mangaLargaExtra||0:0)};
+const din=n=>'$'+n.toLocaleString('es-MX')+' MXN',pre=p=>{const v=precio(p);return v==null?'Pide precio':din(v)};
+
+const DOR=+(C.precios||{}).dorsalExtra||0,pieza=x=>{const v=precio(por.get(x.c));return v==null?null:v+(x.d?DOR:0)};
+if(C.ocultarRopa)$('ft').querySelector('[value=r]').remove();
+
+/* fotos: vienen en paquetes de 20 */
+const paq={},esp={};
+window.FOTOS=(n,a)=>{paq[n]=a;(esp[n]||[]).forEach(f=>f());delete esp[n]};
+const foto=(i,cb)=>{const n=Math.floor(i/PR),f=()=>cb('data:image/jpeg;base64,'+paq[n][i%PR]);if(paq[n])return f();
+  if(esp[n]){esp[n].push(f);return}esp[n]=[f];const s=document.createElement('script');s.src='fotos/p'+String(n).padStart(3,'0')+'.js';s.onerror=()=>{delete esp[n];s.remove()};document.head.append(s)};
+const ver=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){ver.unobserve(e.target);foto(+e.target.dataset.f,u=>e.target.src=u)}},{rootMargin:'300px'});
+const VAC='data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==';
+const img=(i,alt)=>`<img src="${VAC}" data-f="${i}" alt="${esc(alt)}">`;
+const mira=r=>r.querySelectorAll('img[data-f]').forEach(x=>ver.observe(x));
+
+/* filtros */
+const F={d:'',g:'',e:'',v:'',a:'',t:'',q:''};let hay=[],n=0;
+const TAB=[['Todo','',''],['NFL','N',''],['Futbol','F',''],['Liga MX','F','Liga MX'],['Selecciones','F','Selecciones'],['Europa','F','Europa'],['Américas','F','Américas'],['Resto del mundo','F','Resto del mundo'],['Leyendas','F','Leyendas']];
+$('tabs').innerHTML=TAB.map((t,i)=>`<button data-i="${i}"><span>${t[0]}</span></button>`).join('');
+const cuenta=(f)=>{const m=new Map;for(const p of P)if(f(p))m.set(p.e,(m.get(p.e)||0)+1);return m};
+function equipos(){const m=new Map;for(const p of P)if((!F.d||p.d===F.d)&&(!F.g||p.g===F.g)){if(!m.has(p.g))m.set(p.g,new Set);m.get(p.g).add(p.e)}
+  $('fe').innerHTML='<option value="">Todos</option>'+[...m].map(([g,s])=>`<optgroup label="${esc(g)}">${[...s].sort((a,b)=>a.localeCompare(b,'es')).map(e=>`<option>${esc(e)}</option>`).join('')}</optgroup>`).join('');
+  $('fe').value=F.e;if(!$('fe').value)F.e=''}
+const pasa=p=>(!F.d||p.d===F.d)&&(!F.g||p.g===F.g)&&(!F.e||p.e===F.e)&&(!F.v||p.v===F.v)&&(!F.a||p.a===F.a)&&
+  (!F.t||(F.t==='l'?p.l:F.t==='r'?p.ropa:F.t==='p'?/^Portero/.test(p.n):!p.l&&!p.ropa));
+function filtra(){const w=pla(F.q).split(/\s+/).filter(Boolean);hay=P.filter(p=>pasa(p)&&w.every(x=>p.b.includes(x)));n=0;$('lista').innerHTML='';
+  document.querySelectorAll('#tabs button').forEach((b,i)=>b.setAttribute('aria-pressed',TAB[i][1]===F.d&&TAB[i][2]===F.g));
+  for(const k of ['v','a','t'])$('f'+k).value=F[k];$('fe').value=F.e;if($('q').value!==F.q)$('q').value=F.q;
+  $('cuenta').textContent=hay.length.toLocaleString('es-MX')+(hay.length===1?' modelo':' modelos');
+  $('vacio').hidden=!!hay.length;$('limpiar').hidden=!Object.values(F).some(Boolean);mas()}
+function mas(){const t=document.createElement('template');
+  t.innerHTML=hay.slice(n,n+24).map(p=>`<li><button data-p="${p.c}"><span class="ph">${img(p.f[0],p.tit)}${p.a!=='H'?`<span class="et"><i>${p.para}</i></span>`:''}</span><span class="tx"><span class="d">${esc(p.tit)}</span><span class="m">${esc(p.sub)}</span>${p.s?`<span class="m">Tallas ${esc(p.s.split(' ')[0])} a ${esc(p.s.split(' ').pop())}</span>`:''}<span class="p">${pre(p)}</span></span></button></li>`).join('');
+  mira(t.content);const nuevo=t.content.firstElementChild;$('lista').append(t.content);n+=24;$('mas').hidden=n>=hay.length;return nuevo}
+const pon=o=>{Object.assign(F,{d:'',g:'',e:'',v:'',a:'',t:'',q:''},o);equipos();filtra()};
+const alCat=()=>$('catalogo').scrollIntoView();
+$('tabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;const t=TAB[b.dataset.i];F.d=t[1];F.g=t[2];F.e='';equipos();filtra()};
+for(const k of ['e','v','a','t'])$('f'+k).onchange=e=>{F[k]=e.target.value;filtra()};
+let tq;$('q').oninput=e=>{clearTimeout(tq);tq=setTimeout(()=>{F.q=e.target.value;filtra()},180)};
+$('fbusca').onsubmit=e=>{e.preventDefault();pon({q:$('q0').value.trim()});alCat()};
+$('limpiar').onclick=()=>pon({});
+$('mas').onclick=()=>mas()?.querySelector('button').focus({preventScroll:true});
+
+/* equipos */
+const bot=(m,d)=>[...m].map(([e,c])=>`<button data-h="${d}-${slug(e)}">${esc(e)}<small>${c}</small></button>`).join('');
+$('tn').innerHTML=bot([...cuenta(p=>p.d==='N')].sort((a,b)=>a[0].localeCompare(b[0])),'nfl');
+$('tm').innerHTML=bot(cuenta(p=>p.g==='Liga MX'),'futbol');
+$('tf').innerHTML=bot([...cuenta(p=>p.d==='F'&&p.g!=='Liga MX')].sort((a,b)=>b[1]-a[1]).slice(0,18),'futbol');
+document.querySelector('.equipos').onclick=e=>{const b=e.target.closest('[data-h]');if(b){if(location.hash==='#'+b.dataset.h)ruta();else location.hash=b.dataset.h}};
+
+/* rutas */
+const EQ=new Map(P.map(p=>[(p.d==='N'?'nfl-':'futbol-')+slug(p.e),p]));
+function ruta(){const h=location.hash.slice(1),c=h.toUpperCase();
+  if(por.has(c)){abre(por.get(c));return}
+  if($('prod').open)$('prod').close();
+  if(h==='nfl'||h==='futbol'){pon({d:h==='nfl'?'N':'F'});alCat()}
+  else if(EQ.has(h)){const p=EQ.get(h);pon({d:p.d,g:p.d==='F'?p.g:'',e:p.e});alCat()}}
+addEventListener('hashchange',ruta);
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(a&&a.getAttribute('href')===location.hash&&/^#(nfl|futbol)/.test(location.hash)){e.preventDefault();ruta()}});
+
+/* producto */
+let act=null,volver='';
+function abre(p){act=p;const L=p.s?p.s.split(' '):[];
+  $('gal').innerHTML=`<div class="car" id="car" tabindex="0" aria-label="Fotos">${p.f.map((f,i)=>`<div>${img(f,p.tit+', foto '+(i+1))}</div>`).join('')}</div>${p.f.length>1?`<nav><button id="ant" aria-label="Foto anterior">‹</button><span id="pos">1 de ${p.f.length}</span><button id="sig" aria-label="Foto siguiente">›</button></nav>`:''}`;
+  const dl=[['Equipo',p.e],p.k&&['Color',p.k],p.y&&['Temporada',p.y],p.v&&['Versión',p.v],['Para',p.para],p.l&&['Manga','Larga'],['Código',p.c]].filter(Boolean);
+  $('inf').innerHTML=`<h2 id="pn">${esc(p.tit)}</h2><p class="p">${pre(p)}</p><dl>${dl.map(d=>`<dt>${d[0]}</dt><dd>${esc(d[1])}</dd>`).join('')}</dl>
+  ${L.length?`<fieldset><legend>Elige tu talla</legend><div class="ta">${L.map(t=>`<label><input type="radio" name="talla" value="${t}"><span>${t}</span></label>`).join('')}</div></fieldset>`:`<label class="campo">Escribe tu talla<input id="tlibre" maxlength="20" placeholder="Ej. M, o 10 años" autocomplete="off"></label>`}
+  ${p.d==='F'&&!p.ropa?`<label class="chk"><input type="checkbox" id="dsi"><span>Agregar dorsal${DOR?' (+'+din(DOR)+')':''}</span></label><div class="dor" id="dor" hidden><label class="campo">Nombre<input id="dnom" maxlength="16" autocomplete="off"></label><label class="campo">Número<input id="dnum" maxlength="2" inputmode="numeric" autocomplete="off"></label></div>`:''}
+  <p class="err" id="perr" role="alert"></p><button class="b z" id="agrega">Agregar al pedido</button><a href="#tallas" class="nota">Ver guía de tallas</a><p class="nota">Te confirmamos disponibilidad por WhatsApp.</p>`;
+  mira($('gal'));
+  if(p.f.length>1){const c=$('car'),ir=d=>{const i=Math.round(c.scrollLeft/c.clientWidth)+d;c.scrollTo({left:((i+p.f.length)%p.f.length)*c.clientWidth})};
+    $('ant').onclick=()=>ir(-1);$('sig').onclick=()=>ir(1);c.onscroll=()=>$('pos').textContent=(Math.round(c.scrollLeft/c.clientWidth)+1)+' de '+p.f.length;
+    c.onkeydown=e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();ir(e.key==='ArrowRight'?1:-1)}}}
+  const pv=()=>{const v=precio(p);document.querySelector('#inf>.p').textContent=v==null?'Pide precio':din(v+($('dsi')?.checked?DOR:0))};
+  if($('dsi'))$('dsi').onchange=()=>{$('dor').hidden=!$('dsi').checked;pv();if($('dsi').checked)$('dnom').focus()};
+  $('agrega').onclick=()=>{const t=L.length?document.querySelector('[name=talla]:checked')?.value:$('tlibre').value.trim();
+    if(!t){$('perr').textContent=L.length?'Marca una talla.':'Escribe tu talla.';return}
+    let d='';if($('dsi')?.checked){const a=$('dnom').value.trim().toUpperCase(),b=$('dnum').value.trim();if(!a&&!b){$('perr').textContent='Escribe el nombre o el número del dorsal.';return}
+      if(b&&!/^\d{1,2}$/.test(b)){$('perr').textContent='El número va del 0 al 99.';return}d=[a,b&&'#'+b].filter(Boolean).join(' ')}
+    const x=K.find(k=>k.c===p.c&&k.t===t&&(k.d||'')===d);if(x)x.q++;else K.push({c:p.c,t,q:1,...(d&&{d})});guarda();$('prod').close();avisa('Listo, ya está en tu pedido.')};
+  if(!$('prod').open)$('prod').showModal();$('prod').scrollTop=0}
+$('lista').onclick=e=>{const b=e.target.closest('[data-p]');if(b)abre(por.get(b.dataset.p))};
+$('prod').addEventListener('click',e=>{if(e.target.closest('a[href="#tallas"]'))$('prod').close()});
+for(const d of document.querySelectorAll('dialog'))d.addEventListener('click',e=>{if(e.target===d||e.target.closest('[data-c]'))d.close()});
+
+/* pedido */
+let K=[];const KEY='luaf-pedido';
+const lee=o=>{if(!o)return;K=(o.k||[]).filter(x=>por.has(x.c)&&x.q>0);$('cnombre').value=o.n||'';$('cnota').value=o.m||''};
+const est=()=>({k:K,n:$('cnombre').value,m:$('cnota').value});
+function guarda(){try{localStorage.setItem(KEY,JSON.stringify(est()))}catch{}pinta()}
+function texto(){let t='Hola LUAF, quiero hacer este pedido:\n\n';
+  K.forEach((x,i)=>{const p=por.get(x.c),v=pieza(x);t+=`${i+1}. ${p.d==='N'?p.e+' '+p.n:p.tit}${p.sub&&p.d==='F'?' ('+p.sub+')':''}${p.k?' ('+p.k+')':''}${p.a!=='H'?' '+p.para:''}\n   Talla ${x.t}, cantidad ${x.q}, código ${x.c}${x.d?'\n   Dorsal: '+x.d:''}${v!=null?', '+din(v*x.q):''}\n`});
+  const s=suma();if(s!=null)t+='\nTotal: '+din(s)+(C.envioGratis?' con envío gratis':'')+'\n';if($('cnombre').value.trim())t+='\nNombre: '+$('cnombre').value.trim();if($('cnota').value.trim())t+='\nNota: '+$('cnota').value.trim();
+  return t+(s==null?'\n\n¿Me confirmas precio y disponibilidad?':'\n\n¿Me confirmas disponibilidad?')}
+const suma=()=>K.length&&K.every(x=>pieza(x)!=null)?K.reduce((a,x)=>a+pieza(x)*x.q,0):null;
+const tel=String(C.whatsapp||'').replace(/\D/g,'');
+function liga(){$('wa').href='https://wa.me/'+tel+'?text='+encodeURIComponent(texto())}
+function pinta(){const c=K.reduce((a,x)=>a+x.q,0),s=suma();$('num').textContent=c;$('cv').hidden=!!c;
+  $('items').innerHTML=K.map((x,i)=>{const p=por.get(x.c);return `<li><span class="ph">${img(p.f[0],'')}</span><div><strong>${esc(p.tit)}</strong><span class="nota">${esc(p.sub)}${p.a!=='H'?' · '+p.para:''}</span><br>${x.d?'Dorsal '+esc(x.d)+'<br>':''}Talla ${esc(x.t)} · ${pieza(x)==null?'Pide precio':din(pieza(x))}<div class="cant"><button data-m="${i}" aria-label="Quitar una pieza">−</button><b>${x.q}</b><button data-s="${i}" aria-label="Agregar una pieza">+</button><button class="link" data-x="${i}">Quitar</button></div></div></li>`}).join('');
+  mira($('items'));$('total').textContent=s==null?'':'Total '+din(s);$('eg').hidden=s==null||!C.envioGratis;$('wa').hidden=$('copiar').hidden=!c;
+  $('sinnum').textContent=c?(tel?'Aún no pagas nada: primero te confirmamos.':'WhatsApp te pedirá elegir el contacto de LUAF Jerseys.'):'';liga()}
+$('items').onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+  if(d.m){if(--K[d.m].q<1)K.splice(d.m,1)}else if(d.s)K[d.s].q++;else K.splice(d.x,1);guarda()};
+for(const i of ['cnombre','cnota'])$(i).oninput=()=>{try{localStorage.setItem(KEY,JSON.stringify(est()))}catch{}liga()};
+$('abrir').onclick=()=>{pinta();$('cesta').showModal()};
+$('copiar').onclick=async()=>{try{await navigator.clipboard.writeText(texto());$('copiar').textContent='Pedido copiado'}catch{$('copiar').textContent='No se pudo copiar'}setTimeout(()=>$('copiar').textContent='Copiar pedido',2000)};
+let ta;const avisa=t=>{$('av').textContent=t;$('av').classList.add('on');clearTimeout(ta);ta=setTimeout(()=>$('av').classList.remove('on'),2200)};
+
+/* tallas */
+const fila=r=>'<tr>'+r.map(c=>`<td>${c}</td>`).join('')+'</tr>';
+$('t1').innerHTML=[['S',78,58],['M',81,60],['L',83,63],['XL',85,66],['2XL',87,68],['3XL',89,70]].map(fila).join('');
+$('t2').innerHTML=[['S',71,46,'160 a 165'],['M',73,48,'165 a 170'],['L',75,50,'170 a 175'],['XL',77,52,'175 a 180'],['2XL',79,54,'180 a 185'],['3XL',81,56,'190 a 195']].map(fila).join('');
+$('ig').href='https://www.instagram.com/'+encodeURIComponent(C.instagram)+'/';$('ig').textContent='Instagram: @'+C.instagram;
+
+const hot=window.claude?.hot;hot?.snapshot(()=>({p:est(),F,y:scrollY}));
+const ini=d=>{try{lee(d?.p||JSON.parse(localStorage.getItem(KEY)))}catch{}pinta();equipos();if(d?.F){pon(d.F);scrollTo(0,d.y||0)}else{filtra();ruta()}};
+hot?.ready?hot.ready(ini):ini(hot?.data);
+}
+</script>
+</body>
+</html>
