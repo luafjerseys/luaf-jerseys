@@ -54,6 +54,24 @@ window.LUAF = {
       jerseys: ["N018", "N099", "N058"]  // izquierda, derecha y centro
     },
     {
+      cancha: true,  // flyer de NBA con cancha y balón; lleva 5 jerseys. {nba} pone el precio de arriba
+      ceja: "Nuevo en LUAF",
+      titulo: "Ya llegó",
+      resalta: "la NBA",
+      etiqueta: "Todos a {nba}",
+      texto: "Estrellas de hoy y leyendas, de la S a la 3XL. Envío gratis a todo México.",
+      boton: "Ver NBA",
+      liga: "#nba",
+      jerseys: ["B001", "B020", "B015", "B044", "B010"]
+    },
+    {
+      lusox: true,  // flyer con el estilo de LUSOX; los precios salen de "lusox", abajo
+      titulo: "Pisa firme.",
+      texto: "Calcetas antiderrapantes para futbol. Envío gratis a todo México.",
+      boton: "Elegir mis pares",
+      liga: "#lusox"
+    },
+    {
       fondo: "negro",
       ceja: "NFL, NBA y futbol",
       titulo: "Envío gratis",
@@ -64,13 +82,6 @@ window.LUAF = {
       boton: "Ver jerseys",
       liga: "#catalogo",
       jerseys: ["N007", "F0217", "F1082"]
-    },
-    {
-      lusox: true,  // flyer con el estilo de LUSOX; los precios salen de "lusox", abajo
-      titulo: "Pisa firme.",
-      texto: "Calcetas antiderrapantes para futbol. Envío gratis a todo México.",
-      boton: "Elegir mis pares",
-      liga: "#lusox"
     }
   ],
 
