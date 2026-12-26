@@ -135,6 +135,7 @@ fieldset{border:0;margin:0;padding:0}legend{padding:0;font-weight:700;margin-bot
 .ta input:checked+span{background:var(--azul);border-color:var(--azul);color:#000}.ta input:focus-visible+span{outline:3px solid var(--ink);outline-offset:2px}
 .chk{display:flex;align-items:center;gap:10px;min-height:44px;font-weight:700;cursor:pointer}.chk input{width:24px;height:24px;margin:0;accent-color:var(--azul);flex:none}
 .dor{display:grid;grid-template-columns:2fr 1fr;gap:10px;margin-top:-6px}
+.amplia{background:color-mix(in srgb,var(--azul) 18%,transparent);border-radius:12px;padding:12px 14px}.amplia p{margin:0}.guia .amplia{margin-top:12px}
 .err{color:light-dark(#B3261E,#FF9A92);font-weight:600;min-height:1.5em}
 #cesta{margin:0 0 0 auto;width:min(460px,100%);height:100dvh;max-height:100dvh;max-width:100%;overflow:auto}
 .ce{padding:24px;display:flex;flex-direction:column;gap:18px;min-height:100%}
@@ -215,7 +216,7 @@ header .n{display:none}.pasos ol,.guia{grid-template-columns:minmax(0,1fr)}secti
 <h2>Encuentra tu talla</h2>
 <div class="guia">
 <div><h3>NFL hombre</h3><table><thead><tr><th>Talla</th><th>Largo</th><th>Pecho</th></tr></thead><tbody id="t1"></tbody></table>
-<p class="nota">Medidas en centímetros con el jersey extendido. El pecho va de axila a axila. Vienen amplios: si dudas, pide una talla menos.</p></div>
+<p class="nota">Medidas en centímetros con el jersey extendido. El pecho va de axila a axila.</p><div class="amplia"><p><strong>Los jerseys de NFL vienen una talla más amplios</strong></p><p>Corte regular: pide una talla menos.<br>Corte holgado: pide tu talla de siempre.</p></div></div>
 <div><h3>Futbol versión jugador</h3><table><thead><tr><th>Talla</th><th>Largo</th><th>Pecho</th><th>Tu estatura</th></tr></thead><tbody id="t2"></tbody></table>
 <p class="nota">Medidas en centímetros, con 1 a 3 cm de diferencia posible. La versión jugador queda ajustada; la versión fan es más holgada. Para fan, retro, mujer y niños pregúntanos las medidas.</p></div>
 </div></div></section>
@@ -324,6 +325,7 @@ function abre(p){act=p;const L=p.s?p.s.split(' '):[];
   $('gal').innerHTML=`<div class="car" id="car" tabindex="0" aria-label="Fotos">${p.f.map((f,i)=>`<div>${img(f,p.tit+', foto '+(i+1))}</div>`).join('')}</div>${p.f.length>1?`<nav><button id="ant" aria-label="Foto anterior">‹</button><span id="pos">1 de ${p.f.length}</span><button id="sig" aria-label="Foto siguiente">›</button></nav>`:''}`;
   const dl=[['Equipo',p.e],p.k&&['Color',p.k],p.y&&['Temporada',p.y],p.v&&['Versión',p.v],['Para',p.para],p.l&&['Manga','Larga'],['Código',p.c]].filter(Boolean);
   $('inf').innerHTML=`<h2 id="pn">${esc(p.tit)}</h2><p class="p">${pre(p)}</p><dl>${dl.map(d=>`<dt>${d[0]}</dt><dd>${esc(d[1])}</dd>`).join('')}</dl>
+  ${p.d==='N'?`<div class="amplia"><p><strong>Viene una talla más amplia</strong></p><p>Corte regular: pide una talla menos.<br>Corte holgado: pide tu talla de siempre.</p></div>`:''}
   ${L.length?`<fieldset><legend>Elige tu talla</legend><div class="ta">${L.map(t=>`<label><input type="radio" name="talla" value="${t}"><span>${t}</span></label>`).join('')}</div></fieldset>`:`<label class="campo">Escribe tu talla<input id="tlibre" maxlength="20" placeholder="Ej. M, o 10 años" autocomplete="off"></label>`}
   ${p.d==='F'&&!p.ropa?`<label class="chk"><input type="checkbox" id="dsi"><span>Agregar dorsal${DOR?' (+'+din(DOR)+')':''}</span></label><div class="dor" id="dor" hidden><label class="campo">Nombre<input id="dnom" maxlength="16" autocomplete="off"></label><label class="campo">Número<input id="dnum" maxlength="2" inputmode="numeric" autocomplete="off"></label></div>`:''}
   <p class="err" id="perr" role="alert"></p><button class="b z" id="agrega">Agregar al pedido</button><a href="#tallas" class="nota">Ver guía de tallas</a><p class="nota">Te confirmamos disponibilidad por WhatsApp.</p>`;
