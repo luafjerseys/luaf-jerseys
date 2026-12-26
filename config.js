@@ -26,6 +26,30 @@ window.LUAF = {
     dorsalExtra: 50      // cuánto se suma por nombre y número en futbol
   },
 
+  // Descuento de NFL: desde cuántos jerseys aplica y cuánto baja cada uno.
+  // Con porJersey: 0 se quita el descuento (quita también su promoción de abajo).
+  descuentoNfl: { desde: 2, porJersey: 50 },
+
+  // Promociones que pasan en la página de inicio, en este orden.
+  // Para poner un flyer tuyo: { imagen: "promos/mi-flyer.jpg", descripcion: "Qué dice el flyer", liga: "#nfl" }
+  promos: [
+    {
+      etiqueta: "Oferta",
+      titulo: "Lleva 2 o más de NFL",
+      texto: "Cada jersey baja $50. El descuento se aplica solo en tu pedido.",
+      boton: "Ver NFL",
+      liga: "#nfl",
+      fotos: ["N001", "N002"]
+    },
+    {
+      titulo: "Envío gratis",
+      texto: "En todos los jerseys de NFL y futbol.",
+      boton: "Ver futbol",
+      liga: "#futbol",
+      fotos: ["F1081", "F0216"]
+    }
+  ],
+
   // Precio especial para un producto, por su código. Ejemplo: { N001: 899, F0025: 750 }
   precioPorCodigo: {},
 
