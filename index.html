@@ -150,6 +150,13 @@ table{width:100%;border-collapse:collapse;margin:12px 0}
 th,td{padding:10px 6px;text-align:left;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
 th{font-size:14px;color:var(--mut)}td:first-child{font-weight:800}
 .nota{color:var(--mut);font-size:15px;max-width:60ch}
+.sobre{padding-top:0}.sp{display:block;position:relative;overflow:hidden;border-radius:24px;background:#089ad8;color:#000;text-decoration:none}
+.sp img{display:block}.spc{width:100%;height:auto}.spm,.sp .spf{display:none}
+.spb{position:absolute;left:4.5%;top:83.1%;width:28.05%;height:12.15%;border-radius:999px;transition:box-shadow .15s}.sp:hover .spb{box-shadow:0 0 0 4px #fff}
+@media(max-width:760px){.sp .spc,.spb{display:none}.spm{display:grid;gap:14px;justify-items:start;padding:24px 20px 0;position:relative;z-index:1}
+.spl{display:flex;align-items:center;gap:12px;font:800 14px/1 "Saira Expanded","Saira",sans-serif;text-transform:uppercase;letter-spacing:.12em}.spl svg{width:60px;height:auto}
+.spt{font-size:clamp(27px,8.6vw,46px);color:#fff}.spx{font-weight:600;font-size:17px;line-height:1.4}.sp .spw{background:#000;color:#fff;justify-self:stretch;padding:8px 10px;font-size:clamp(13px,3.9vw,16px);white-space:nowrap}
+.sp .spf{display:block;width:100%;height:auto;-webkit-mask-image:linear-gradient(transparent,#000 14%);mask-image:linear-gradient(transparent,#000 14%)}}
 footer{background:#000;color:#fff;padding-block:40px}
 footer .w{display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between}
 footer svg{width:120px;height:auto}footer a{color:#fff;display:inline-block;padding:12px 0}
@@ -265,6 +272,16 @@ fieldset{border:0;margin:0;padding:0}legend{padding:0;font-weight:700;margin-bot
 <div><h3>Futbol versión jugador</h3><table><thead><tr><th>Talla</th><th>Largo</th><th>Pecho</th><th>Tu estatura</th></tr></thead><tbody id="t2"></tbody></table>
 <p class="nota">Medidas en centímetros, con 1 a 3 cm de diferencia posible. La versión fan es más holgada. Para fan, retro, mujer y niños pregúntanos las medidas.</p><div class="amplia"><p><strong>La versión jugador viene una talla reducida</strong></p><p>Corte regular: pide una talla más.<br>Corte holgado: pide dos tallas más.</p></div></div>
 </div></div></section>
+<section class="sobre" aria-label="Pide un jersey que no está en el catálogo"><div class="w">
+<a class="sp" id="sobre" href="https://wa.me/" target="_blank" rel="noopener" aria-label="¿No está el jersey que buscas? Mándanos un mensaje por WhatsApp">
+<img class="spc" src="promos/sobre-pedido-pc.jpg" width="2000" height="774" loading="lazy" alt="¿No está el jersey que buscas? Lu te ayuda a conseguirlo. Dinos equipo, temporada y talla por WhatsApp."><span class="spb"></span>
+<span class="spm"><span class="spl"><svg viewBox="0 0 988.25 411.38" fill="#fff" aria-hidden="true"><use href="#iso"/></svg>Sobre pedido</span>
+<span class="d spt">¿No está el jersey que buscas?</span>
+<span class="of"><i>Lu te ayuda a conseguirlo</i></span>
+<span class="spx">Dinos equipo, temporada y talla por WhatsApp. En futbol también le ponemos nombre y número.</span>
+<span class="b spw"><img src="whatsapp.png" alt="" width="28" height="28">Mándanos un mensaje</span></span>
+<img class="spf" src="promos/sobre-pedido.jpg" width="1000" height="754" loading="lazy" alt="">
+</a></div></section>
 </main>
 
 <footer><div class="w"><svg viewBox="0 0 988.25 411.38" fill="#fff" role="img" aria-label="LUAF"><use href="#iso"/></svg>
@@ -330,6 +347,7 @@ const mira=r=>r.querySelectorAll('img[data-f]').forEach(x=>ver.observe(x));
 const tel=String(C.whatsapp||'').replace(/\D/g,''),WL='<img src="whatsapp.png" alt="" width="28" height="28"><span>Comprar por WhatsApp</span>';
 const nom=p=>`${p.d==='N'?p.e+' '+p.n:p.tit}${p.sub&&p.d==='F'?' ('+p.sub+')':''}${p.k?' ('+p.k+')':''}${p.a!=='H'?' '+p.para:''}`;
 const compra=(p,t,d)=>{const v=precio(p);return 'https://wa.me/'+tel+'?text='+encodeURIComponent(`Hola LUAF, quiero comprar este jersey:\n\n${nom(p)}\nCódigo ${p.c}${v==null?'':', '+din(v+(d?DOR:0))+(C.envioGratis?' con envío gratis':'')}${d?'\nDorsal: '+d:''}\nhttps://luafjerseys.com/#${p.c.toLowerCase()}\n\n${t?'Talla: '+t+'\n\n¿Me confirmas disponibilidad?':'¿Lo tienes disponible? Mi talla es: '}`)};
+$("sobre").href="https://wa.me/"+tel+"?text="+encodeURIComponent("Hola LUAF, busco un jersey que no está en la página:\n\nEquipo: \nTemporada: \nTalla: \n\n¿Me ayudan a conseguirlo?");
 
 /* filtros */
 const F={d:'',g:'',e:'',v:'',a:'',t:'',q:''};let hay=[],n=0;
