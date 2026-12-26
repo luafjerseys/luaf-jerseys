@@ -1934,6 +1934,7 @@ window.CATALOGO=[
 {c:"F2189",d:"F",g:"Europa",e:"Mónaco",n:"Tercera",y:"25/26",v:"Fan",a:"H",f:[2759]},
 {c:"F2190",d:"F",g:"Europa",e:"Nottingham Forest",n:"Local",y:"25/26",v:"Fan",a:"H",s:"S M L XL 2XL 3XL 4XL",f:[2760]},
 {c:"F2191",d:"F",g:"Europa",e:"Olympiacos",n:"Jersey",y:"26/27",v:"Fan",a:"H",s:"S M L XL 2XL 3XL 4XL",f:[2761]},
+{c:"F2304",d:"F",g:"Europa",e:"Olympiacos",n:"Local, Hormiga #34",v:"Fan",a:"H",x:1,s:"S M L XL 2XL 3XL 4XL",f:[4000,4001]},
 {c:"F2192",d:"F",g:"Europa",e:"Olympique de Lyon",n:"Visita",y:"25/26",v:"Fan",a:"H",s:"S M L XL 2XL 3XL 4XL",f:[2762]},
 {c:"F2193",d:"F",g:"Europa",e:"Port Vale",n:"Local",y:"25/26",v:"Fan",a:"H",f:[2763]},
 {c:"F2195",d:"F",g:"Europa",e:"Sassuolo",n:"Local",y:"25/26",v:"Fan",a:"H",s:"S M L XL 2XL 3XL 4XL",f:[2765]},

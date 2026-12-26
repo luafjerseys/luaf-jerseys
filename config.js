@@ -50,7 +50,7 @@ window.LUAF = {
   ],
 
   // Precio especial para un producto, por su código. Ejemplo: { N001: 899, F0025: 750 }
-  precioPorCodigo: {},
+  precioPorCodigo: { F2304: 849 },  // F2304: Hormiga #34, ya trae nombre y número
 
   // Códigos que ya no quieres mostrar. Ejemplo: ["N014", "F0102"]
   ocultar: ["F1809", "F1810", "F1811"]
