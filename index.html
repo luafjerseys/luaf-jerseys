@@ -393,7 +393,7 @@ function abre(p){act=p;const L=p.s?p.s.split(' '):[];
   if($('dsi'))$('dsi').onchange=()=>{$('dor').hidden=!$('dsi').checked;pv();if($('dsi').checked)$('dnom').focus()};
   const elige=()=>{const t=L.length?document.querySelector('[name=talla]:checked')?.value:$('tlibre').value.trim();
     $('perr').textContent='';if(!t){$('perr').textContent=L.length?'Marca una talla.':'Escribe tu talla.';return}
-    if(sin3(p,t)){$('perr').textContent='En NFL no manejamos 3XL. Elige otra talla.';return}
+    if(sin3(p,t)){$('perr').textContent=`En ${p.d==='N'?'NFL':'futbol'} manejamos hasta ${MAXL(p)}XL. Elige otra talla.`;return}
     let d='';if($('dsi')?.checked){const a=$('dnom').value.trim().toUpperCase(),b=$('dnum').value.trim();if(!a&&!b){$('perr').textContent='Escribe el nombre o el número del dorsal.';return}
       if(b&&!/^\d{1,2}$/.test(b)){$('perr').textContent='El número va del 0 al 99.';return}d=[a,b&&'#'+b].filter(Boolean).join(' ')}
     return {t,d}};
@@ -406,7 +406,8 @@ $('prod').addEventListener('click',e=>{if(e.target.closest('a[href="#tallas"]'))
 for(const d of document.querySelectorAll('dialog'))d.addEventListener('click',e=>{if(e.target===d||e.target.closest('[data-c]'))d.close()});
 
 /* pedido */
-const sin3=(p,t)=>p.d==='N'&&/^(3\s*xl|xxxl)$/i.test(t);
+/* talla maxima: 2XL en NFL y 4XL en futbol */
+const MAXL=p=>p.d==='N'?2:4,sin3=(p,t)=>{const m=/^(?:(\d+)\s*x|(x+))\s*l$/i.exec(String(t).trim());return !!m&&(m[1]?+m[1]:m[2].length)>MAXL(p)};
 let K=[];const KEY='luaf-pedido';
 const lee=o=>{if(!o)return;K=(o.k||[]).filter(x=>por.has(x.c)&&x.q>0&&!sin3(por.get(x.c),x.t));$('cnombre').value=o.n||'';$('cnota').value=o.m||''};
 const est=()=>({k:K,n:$('cnombre').value,m:$('cnota').value});
