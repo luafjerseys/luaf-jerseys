@@ -242,7 +242,7 @@ fieldset{border:0;margin:0;padding:0}legend{padding:0;font-weight:700;margin-bot
 @font-face{font-family:"Barlow";src:url(lusox/Barlow-Bold.woff2) format("woff2");font-weight:700;font-display:swap}
 .mi.lx{display:flex;align-items:center;border:0}.mi.lx .mt,.mi.lx .mt:hover,.mi.lx .mt[aria-current]{width:auto;min-height:36px;margin-left:8px;padding:0 16px;border-radius:99px;background:#F6E8A6;color:#0F1115;box-shadow:none;font:italic 900 20px/1 "Barlow Condensed","Arial Narrow",sans-serif}.mi.lx .mt:hover{background:#FAF8F0}.mi.lx .mt[aria-current]{box-shadow:0 0 0 2px #000,0 0 0 4px #F6E8A6}
 @media(max-width:1180px){.mi.lx{padding:16px 4px}.mi.lx .mt{margin:0;min-height:48px;padding:0 26px;font-size:24px}}
-body:not(.vlus) #lusox,.vlus main>:not(#lusox),.vlus .avi,.vlus #flota{display:none}
+body:not(.vlus) #lusox,.vlus main>:not(#lusox),.vlus #flota{display:none}
 #lusox{--ti:#0F1115;--cr:#F6E8A6;--hu:#FAF8F0;color:var(--ti);font:500 18px/1.4 "Barlow",system-ui,sans-serif}
 #lusox h1,#lusox h2,#lusox h3,#lusox .t{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-style:italic;font-weight:900;text-transform:uppercase;line-height:.9;margin:0}
 #lusox h1{font-size:clamp(64px,9vw,128px);color:var(--cr)}#lusox h2{font-size:clamp(52px,7vw,96px)}#lusox h3{font-size:36px}
@@ -379,11 +379,11 @@ body:not(.vlus) #lusox,.vlus main>:not(#lusox),.vlus .avi,.vlus #flota{display:n
 <div class="lxo"><h3>Arma tu pedido</h3><div id="lxs"></div>
 <div class="lxt" aria-live="polite"><div><strong id="lxq"></strong><br><span id="lxa"></span></div><span class="t" id="lxm"></span></div>
 <a class="lxb" id="lxw" target="_blank" rel="noopener"><img src="whatsapp.png" alt="">Pedir por WhatsApp</a>
-<small>Te confirmamos disponibilidad y entrega antes de que pagues.</small></div></div>
+<small><strong>Envío gratis a todo México.</strong> Te confirmamos disponibilidad y entrega antes de que pagues.</small></div></div>
 </div></section>
 <section class="lxe"><div class="w"><h2>¿Dónde las recibes?</h2><div class="g">
 <div><h3>En Chihuahua</h3><p id="lxd"></p></div>
-<div><h3>Fuera de Chihuahua</h3><p>El envío de las calcetas se cotiza aparte. <a id="lxf" target="_blank" rel="noopener">Pregúntanos por WhatsApp</a>.</p></div>
+<div><h3>Envío gratis a todo México</h3><p id="lxf"></p></div>
 </div></div></section>
 </div>
 </main>
@@ -616,10 +616,10 @@ $('lxr').innerHTML=[1,2,3].map(n=>`<li><div><span class="t">${pares(n)}</span><s
 $('lxs').innerHTML=COL.map(([k,n,c])=>`<div class="c ${c}"><span class="i"><img src="lusox/${k}.webp" alt="" loading="lazy"></span><strong>${n}</strong><div class="lxn"><button data-k="${k}" data-v="-1" aria-label="Quitar un par de ${n.toLowerCase()}">−</button><b id="lx-${k}"></b><button data-k="${k}" data-v="1" aria-label="Agregar un par de ${n.toLowerCase()}">+</button></div></div>`).join('');
 const pin=()=>{const n=Q.negras+Q.blancas;for(const [k] of COL){$('lx-'+k).textContent=Q[k];$('lxs').querySelector(`[data-k=${k}][data-v="-1"]`).disabled=!Q[k]}
   $('lxq').textContent=n?pares(n):'Elige tus pares';$('lxa').textContent=n&&aho(n)?'Ahorras $'+aho(n):'';$('lxm').textContent='$'+cuesta(n);
-  const w=$('lxw');w.setAttribute('aria-disabled',!n);if(n)w.href='https://wa.me/'+tel+'?text='+encodeURIComponent('Hola LUAF, quiero calcetas LUSOX:\n\n'+COL.filter(([k])=>Q[k]).map(([k,m])=>m+': '+pares(Q[k])).join('\n')+'\n\nTotal: '+din(cuesta(n))+'\n\n¿Me confirmas disponibilidad y entrega?');else w.removeAttribute('href')};
+  const w=$('lxw');w.setAttribute('aria-disabled',!n);if(n)w.href='https://wa.me/'+tel+'?text='+encodeURIComponent('Hola LUAF, quiero calcetas LUSOX:\n\n'+COL.filter(([k])=>Q[k]).map(([k,m])=>m+': '+pares(Q[k])).join('\n')+'\n\nTotal: '+din(cuesta(n))+' con envío gratis\n\n¿Me confirmas disponibilidad y entrega?');else w.removeAttribute('href')};
 $('lxs').onclick=e=>{const b=e.target.closest('button');if(b){Q[b.dataset.k]=Math.max(0,Q[b.dataset.k]+ +b.dataset.v);pin()}};
 $('lxir').onclick=()=>$('lxc').scrollIntoView();
-$('lxd').textContent='Entregas en '+X.entregas+'.';$('lxf').href='https://wa.me/'+tel+'?text='+encodeURIComponent('Hola LUAF, quiero calcetas LUSOX y estoy fuera de Chihuahua. ¿Cuánto cuesta el envío?');
+$('lxd').textContent='Entregas en '+X.entregas+'.';$('lxf').textContent=(C.entregas||{}).envio?'Llega en alrededor de '+C.entregas.envio+'.':'Acuerda tu entrega con nosotros por WhatsApp.';
 pin()}
 
 /* pedido */
