@@ -235,8 +235,8 @@ header .n{display:none}.pasos ol,.guia{grid-template-columns:minmax(0,1fr)}secti
 </div></dialog>
 <div id="av" role="status"></div>
 
-<script src="config.js"></script>
-<script src="catalogo.js"></script>
+<script>/* el numero cambia cada minuto para no usar precios ni tallas guardados */
+for(const f of ['config.js','catalogo.js'])document.write('<script src="'+f+'?v='+Math.floor(Date.now()/6e4)+'"><\/script>')</script>
 <script>
 {
 const $=i=>document.getElementById(i),C=window.LUAF,PR=20;
