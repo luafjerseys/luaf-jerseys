@@ -30,22 +30,33 @@ window.LUAF = {
   // Con porJersey: 0 se quita el descuento (quita también su promoción de abajo).
   descuentoNfl: { desde: 2, porJersey: 50 },
 
-  // Promociones que pasan en la página de inicio, en este orden.
-  // Para poner un flyer tuyo: { imagen: "promos/mi-flyer.jpg", imagenPc: "promos/mi-flyer-pc.jpg", descripcion: "Qué dice el flyer", liga: "#nfl" }
+  // Promociones que pasan en la portada, en este orden (después de la primera).
+  // "jerseys" son 3 códigos. "fondo" puede ser "azul" o "negro".
+  // Para poner un flyer en imagen: { imagen: "promos/mi-flyer.jpg", imagenPc: "promos/mi-flyer-pc.jpg", descripcion: "Qué dice el flyer", boton: "Ver NFL", liga: "#nfl" }
   promos: [
     {
-      imagen: "promos/nfl-lleva-2.jpg",       // celular, 1080 x 1350
-      imagenPc: "promos/nfl-lleva-2-pc.jpg",  // computadora, 2480 x 960 (opcional)
-      descripcion: "Oferta: lleva 2 o más jerseys de NFL y cada uno baja $50. El descuento se aplica solo en tu pedido.",
-      boton: "Ver NFL",  // sale debajo del flyer en celular
-      liga: "#nfl"
+      fondo: "azul",
+      ceja: "Oferta",
+      titulo: "Lleva 2",
+      resalta: "o más de NFL",
+      etiqueta: "Cada jersey baja $50",
+      texto: "El descuento se aplica solo en tu pedido.",
+      sello: "-$50",
+      boton: "Ver NFL",
+      liga: "#nfl",
+      jerseys: ["N018", "N099", "N058"]  // izquierda, derecha y centro
     },
     {
-      imagen: "promos/envio-gratis.jpg",
-      imagenPc: "promos/envio-gratis-pc.jpg",
-      descripcion: "Envío gratis a todo México en todos los jerseys de NFL y futbol. Haz tu pedido por WhatsApp.",
+      fondo: "negro",
+      ceja: "NFL y futbol",
+      titulo: "Envío gratis",
+      resalta: "a todo México",
+      etiqueta: "En todos los jerseys",
+      texto: "Haz tu pedido por WhatsApp.",
+      mapa: true,
       boton: "Ver jerseys",
-      liga: "#catalogo"
+      liga: "#catalogo",
+      jerseys: ["N007", "F0217", "F1082"]
     }
   ],
 
