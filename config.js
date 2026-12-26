@@ -34,12 +34,9 @@ window.LUAF = {
   // Para poner un flyer tuyo: { imagen: "promos/mi-flyer.jpg", descripcion: "Qué dice el flyer", liga: "#nfl" }
   promos: [
     {
-      etiqueta: "Oferta",
-      titulo: "Lleva 2 o más de NFL",
-      texto: "Cada jersey baja $50. El descuento se aplica solo en tu pedido.",
-      boton: "Ver NFL",
-      liga: "#nfl",
-      fotos: ["N001", "N002"]
+      imagen: "promos/nfl-lleva-2.jpg",
+      descripcion: "Oferta: lleva 2 o más jerseys de NFL y cada uno baja $50. El descuento se aplica solo en tu pedido.",
+      liga: "#nfl"
     },
     {
       titulo: "Envío gratis",
