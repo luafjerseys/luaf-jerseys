@@ -152,6 +152,7 @@ section{padding-block:56px}
 .ph{display:block;position:relative;width:100%;aspect-ratio:1;background:#F1F1F1;overflow:hidden}
 .ph img{width:100%;height:100%;object-fit:cover;object-position:50% 0;display:block}
 .et{position:absolute;left:12px;top:12px;transform:skewX(-12deg);background:#000;color:#fff;border-radius:4px;font-weight:700;font-size:13px;padding:3px 10px}
+.et.nu{background:var(--azul);color:#000;font:900 14px/1.2 "Saira Expanded","Saira",sans-serif;text-transform:uppercase;padding:5px 12px}
 .et i{display:block;transform:skewX(12deg);font-style:normal}
 .tx{display:flex;flex-direction:column;gap:4px;padding:14px;flex:1;width:100%}
 .tx .d{font-size:16px;font-weight:800;line-height:1.12;overflow-wrap:anywhere}
@@ -380,6 +381,8 @@ const nom=p=>`${p.d==='N'?p.e+' '+p.n:p.tit}${p.sub&&p.d==='F'?' ('+p.sub+')':''
 const compra=(p,t,d)=>{const v=precio(p);return 'https://wa.me/'+tel+'?text='+encodeURIComponent(`Hola LUAF, quiero comprar este jersey:\n\n${nom(p)}\nCódigo ${p.c}${v==null?'':', '+din(v+(d?DOR:0))+(C.envioGratis?' con envío gratis':'')}${d?'\nDorsal: '+d:''}\nhttps://luafjerseys.com/#${p.c.toLowerCase()}\n\n${t?'Talla: '+t+'\n\n¿Me confirmas disponibilidad?':'¿Lo tienes disponible? Mi talla es: '}`)};
 $("sobre").href="https://wa.me/"+tel+"?text="+encodeURIComponent("Hola LUAF, busco un jersey que no está en la página:\n\nEquipo: \nTemporada: \nTalla: \n\n¿Me ayudan a conseguirlo?");
 
+const nue=new Set(C.nuevos||[]),eti=p=>nue.has(p.c)?'<span class="et nu"><i>Nuevo</i></span>':p.a!=='H'?`<span class="et"><i>${p.para}</i></span>`:'';
+
 /* filtros */
 const F={d:'',g:'',e:'',v:'',a:'',t:'',q:''};let hay=[],n=0;
 const TAB=[['Todo','',''],['NFL','N',''],['Futbol','F',''],['Liga MX','F','Liga MX'],['Selecciones','F','Selecciones'],['Europa','F','Europa'],['Américas','F','Américas'],['Resto del mundo','F','Resto del mundo'],['Leyendas','F','Leyendas']];
@@ -396,7 +399,7 @@ function filtra(){marca();$('ctit').textContent=$('cmig').textContent=F.e||{M:'M
   $('cuenta').textContent=hay.length.toLocaleString('es-MX')+(hay.length===1?' modelo':' modelos');
   $('vacio').hidden=!!hay.length;$('limpiar').hidden=!Object.values(F).some(Boolean);mas()}
 function mas(){const t=document.createElement('template');
-  t.innerHTML=hay.slice(n,n+24).map(p=>`<li><button data-p="${p.c}"><span class="ph">${img(p.f[0],p.tit)}${p.a!=='H'?`<span class="et"><i>${p.para}</i></span>`:''}</span><span class="tx"><span class="d">${esc(p.tit)}</span><span class="m">${esc(p.sub)}</span>${p.s?`<span class="m">Tallas ${esc(p.s.split(' ')[0])} a ${esc(p.s.split(' ').pop())}</span>`:''}<span class="p">${pre(p)}</span></span></button><a class="wz" href="${esc(compra(p))}" target="_blank" rel="noopener" aria-label="Comprar ${esc(p.tit)} por WhatsApp">${WL}</a></li>`).join('');
+  t.innerHTML=hay.slice(n,n+24).map(p=>`<li><button data-p="${p.c}"><span class="ph">${img(p.f[0],p.tit)}${eti(p)}</span><span class="tx"><span class="d">${esc(p.tit)}</span><span class="m">${esc(p.sub)}</span>${p.s?`<span class="m">Tallas ${esc(p.s.split(' ')[0])} a ${esc(p.s.split(' ').pop())}</span>`:''}<span class="p">${pre(p)}</span></span></button><a class="wz" href="${esc(compra(p))}" target="_blank" rel="noopener" aria-label="Comprar ${esc(p.tit)} por WhatsApp">${WL}</a></li>`).join('');
   mira(t.content);const nuevo=t.content.firstElementChild;$('lista').append(t.content);n+=24;$('mas').hidden=n>=hay.length;return nuevo}
 const pon=o=>{Object.assign(F,{d:'',g:'',e:'',v:'',a:'',t:'',q:''},o);equipos();filtra()};
 let yIni=0;const arriba=y=>scrollTo({top:y,behavior:'instant'});
@@ -448,7 +451,7 @@ addEventListener('hashchange',ruta);
 const ca=(C.categorias||[]).filter(x=>por.has(x.foto));
 $('categorias').hidden=!ca.length;$('cats').innerHTML=ca.map(x=>`<a href="${esc(x.liga)}">${img(por.get(x.foto).f[0],'')}<span><span class="d">${esc(x.nombre)}</span><small>${de(x.liga)}</small></span></a>`).join('');
 $('filas').innerHTML=(C.filas||[]).map((x,i)=>`<section class="fil ${i%2?'cla':'osc'}"><div class="w"><div class="ft"><h2>${esc(x.titulo)}${x.resalta?`<br><span class="az">${esc(x.resalta)}</span>`:''}</h2><p>${esc(x.texto||'')}</p><a class="b z" href="${esc(x.liga)}">Ver todo →</a><small>${de(x.liga)}</small></div>
-<ul class="fp">${x.jerseys.filter(c=>por.has(c)).slice(0,3).map(c=>{const p=por.get(c);return `<li><button class="vp" data-p="${c}" aria-label="Ver ${esc(p.tit)}"><span class="ph">${img(p.f[0],p.tit)}</span><span class="n">${esc(p.d==='N'?p.e+', '+p.n:p.tit)}</span><span class="s">${esc(p.d==='N'?p.k:p.sub)}</span><span class="p">${pre(p)}</span></button><button class="b bv" data-p="${c}" aria-label="Ver producto: ${esc(p.tit)}">Ver producto</button><a class="wz" href="${esc(compra(p))}" target="_blank" rel="noopener" aria-label="Comprar ${esc(p.tit)} por WhatsApp">${WL}</a></li>`}).join('')}</ul></div></section>`).join('');
+<ul class="fp">${x.jerseys.filter(c=>por.has(c)).slice(0,3).map(c=>{const p=por.get(c);return `<li><button class="vp" data-p="${c}" aria-label="Ver ${esc(p.tit)}"><span class="ph">${img(p.f[0],p.tit)}${eti(p)}</span><span class="n">${esc(p.d==='N'?p.e+', '+p.n:p.tit)}</span><span class="s">${esc(p.d==='N'?p.k:p.sub)}</span><span class="p">${pre(p)}</span></button><button class="b bv" data-p="${c}" aria-label="Ver producto: ${esc(p.tit)}">Ver producto</button><a class="wz" href="${esc(compra(p))}" target="_blank" rel="noopener" aria-label="Comprar ${esc(p.tit)} por WhatsApp">${WL}</a></li>`}).join('')}</ul></div></section>`).join('');
 mira($('cats'));mira($('filas'));
 $('filas').onclick=e=>{const b=e.target.closest('[data-p]');if(b)abre(por.get(b.dataset.p))};
 $('flota').href=$('fwa').href='https://wa.me/'+tel+'?text='+encodeURIComponent('Hola LUAF, tengo una duda sobre los jerseys.')}
