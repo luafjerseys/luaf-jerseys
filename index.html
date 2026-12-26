@@ -101,8 +101,12 @@ section{padding-block:56px}
 .estado{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;min-height:44px;margin:14px 0;color:var(--mut)}
 .link{border:0;background:none;color:var(--deep);font-weight:700;text-decoration:underline;min-height:44px;padding:0 4px}
 #lista{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;list-style:none;margin:0;padding:0}
-#lista button{display:flex;flex-direction:column;width:100%;height:100%;padding:0;text-align:left;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--bg);box-shadow:var(--e1);transition:box-shadow .15s,transform .15s}
-#lista button:hover{box-shadow:var(--e2);transform:translateY(-2px)}
+#lista li{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--bg);box-shadow:var(--e1);transition:box-shadow .15s,transform .15s}
+#lista li:hover{box-shadow:var(--e2);transform:translateY(-2px)}
+#lista button{display:flex;flex-direction:column;flex:1;width:100%;padding:0;text-align:left;border:0;background:none}
+#lista :focus-visible{outline-offset:-3px}
+.wz{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:8px 14px;border-radius:999px;background:#25D366;color:#000;font:800 14px/1.15 "Saira Expanded","Saira",sans-serif;text-transform:uppercase;text-decoration:none;text-align:center}
+.wz:hover{background:#1FBF5B}.wz img{width:28px;height:28px;flex:none}#lista .wz{margin:0 14px 14px;font-family:"Saira",sans-serif;font-size:15px}
 .ph{display:block;position:relative;width:100%;aspect-ratio:1;background:#F1F1F1;overflow:hidden}
 .ph img{width:100%;height:100%;object-fit:cover;object-position:50% 0;display:block}
 .et{position:absolute;left:12px;top:12px;transform:skewX(-12deg);background:#000;color:#fff;border-radius:4px;font-weight:700;font-size:13px;padding:3px 10px}
@@ -169,6 +173,7 @@ fieldset{border:0;margin:0;padding:0}legend{padding:0;font-weight:700;margin-bot
 .fotos{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.fotos a{border-radius:12px}.fotos a:first-child{grid-column:auto}.fotos a:first-child img{aspect-ratio:1}
 header .n{display:none}.pasos ol,.guia{grid-template-columns:minmax(0,1fr)}section{padding-block:40px}
 #lista{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.tx{padding:10px}.tx .d{font-size:14px}.tx .p{font-size:15px}.et{left:8px;top:8px;padding:2px 8px}
+#lista .wz{margin:0 6px 8px;padding:6px;gap:5px;font-size:13px}#lista .wz img{width:24px;height:24px}
 .pg{grid-template-columns:minmax(0,1fr)}.inf{padding:20px}.busca .b{padding-inline:16px}
 .equipos .tira{flex-wrap:nowrap;overflow-x:auto;margin-inline:-16px;padding-inline:16px}.tira button{flex:none}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
@@ -300,6 +305,11 @@ const VAC='data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAE
 const img=(i,alt)=>`<img src="${VAC}" data-f="${i}" alt="${esc(alt)}">`;
 const mira=r=>r.querySelectorAll('img[data-f]').forEach(x=>ver.observe(x));
 
+/* compra directa por WhatsApp */
+const tel=String(C.whatsapp||'').replace(/\D/g,''),WL='<img src="whatsapp.png" alt="" width="28" height="28"><span>Comprar por WhatsApp</span>';
+const nom=p=>`${p.d==='N'?p.e+' '+p.n:p.tit}${p.sub&&p.d==='F'?' ('+p.sub+')':''}${p.k?' ('+p.k+')':''}${p.a!=='H'?' '+p.para:''}`;
+const compra=(p,t,d)=>{const v=precio(p);return 'https://wa.me/'+tel+'?text='+encodeURIComponent(`Hola LUAF, quiero comprar este jersey:\n\n${nom(p)}\nCódigo ${p.c}${v==null?'':', '+din(v+(d?DOR:0))+(C.envioGratis?' con envío gratis':'')}${d?'\nDorsal: '+d:''}\nhttps://luafjerseys.com/#${p.c.toLowerCase()}\n\n${t?'Talla: '+t+'\n\n¿Me confirmas disponibilidad?':'¿Lo tienes disponible? Mi talla es: '}`)};
+
 /* filtros */
 const F={d:'',g:'',e:'',v:'',a:'',t:'',q:''};let hay=[],n=0;
 const TAB=[['Todo','',''],['NFL','N',''],['Futbol','F',''],['Liga MX','F','Liga MX'],['Selecciones','F','Selecciones'],['Europa','F','Europa'],['Américas','F','Américas'],['Resto del mundo','F','Resto del mundo'],['Leyendas','F','Leyendas']];
@@ -316,7 +326,7 @@ function filtra(){const w=pla(F.q).split(/\s+/).filter(Boolean);hay=P.filter(p=>
   $('cuenta').textContent=hay.length.toLocaleString('es-MX')+(hay.length===1?' modelo':' modelos');
   $('vacio').hidden=!!hay.length;$('limpiar').hidden=!Object.values(F).some(Boolean);mas()}
 function mas(){const t=document.createElement('template');
-  t.innerHTML=hay.slice(n,n+24).map(p=>`<li><button data-p="${p.c}"><span class="ph">${img(p.f[0],p.tit)}${p.a!=='H'?`<span class="et"><i>${p.para}</i></span>`:''}</span><span class="tx"><span class="d">${esc(p.tit)}</span><span class="m">${esc(p.sub)}</span>${p.s?`<span class="m">Tallas ${esc(p.s.split(' ')[0])} a ${esc(p.s.split(' ').pop())}</span>`:''}<span class="p">${pre(p)}</span></span></button></li>`).join('');
+  t.innerHTML=hay.slice(n,n+24).map(p=>`<li><button data-p="${p.c}"><span class="ph">${img(p.f[0],p.tit)}${p.a!=='H'?`<span class="et"><i>${p.para}</i></span>`:''}</span><span class="tx"><span class="d">${esc(p.tit)}</span><span class="m">${esc(p.sub)}</span>${p.s?`<span class="m">Tallas ${esc(p.s.split(' ')[0])} a ${esc(p.s.split(' ').pop())}</span>`:''}<span class="p">${pre(p)}</span></span></button><a class="wz" href="${esc(compra(p))}" target="_blank" rel="noopener" aria-label="Comprar ${esc(p.tit)} por WhatsApp">${WL}</a></li>`).join('');
   mira(t.content);const nuevo=t.content.firstElementChild;$('lista').append(t.content);n+=24;$('mas').hidden=n>=hay.length;return nuevo}
 const pon=o=>{Object.assign(F,{d:'',g:'',e:'',v:'',a:'',t:'',q:''},o);equipos();filtra()};
 const alCat=()=>$('catalogo').scrollIntoView();
@@ -374,18 +384,21 @@ function abre(p){act=p;const L=p.s?p.s.split(' '):[];
   ${p.d==='N'?`<div class="amplia"><p><strong>Viene una talla más amplia</strong></p><p>Corte regular: pide una talla menos.<br>Corte holgado: pide tu talla de siempre.</p></div>`:p.v==='Jugador'?`<div class="amplia"><p><strong>Viene una talla reducida</strong></p><p>Corte regular: pide una talla más.<br>Corte holgado: pide dos tallas más.</p></div>`:''}
   ${L.length?`<fieldset><legend>Elige tu talla</legend><div class="ta">${L.map(t=>`<label><input type="radio" name="talla" value="${t}"><span>${t}</span></label>`).join('')}</div></fieldset>`:`<label class="campo">Escribe tu talla<input id="tlibre" maxlength="20" placeholder="Ej. M, o 10 años" autocomplete="off"></label>`}
   ${p.d==='F'&&!p.ropa?`<label class="chk"><input type="checkbox" id="dsi"><span>Agregar dorsal${DOR?' (+'+din(DOR)+')':''}</span></label><div class="dor" id="dor" hidden><label class="campo">Nombre<input id="dnom" maxlength="16" autocomplete="off"></label><label class="campo">Número<input id="dnum" maxlength="2" inputmode="numeric" autocomplete="off"></label></div>`:''}
-  <p class="err" id="perr" role="alert"></p><button class="b z" id="agrega">Agregar al pedido</button><a href="#tallas" class="nota">Ver guía de tallas</a><p class="nota">Te confirmamos disponibilidad por WhatsApp.</p>`;
+  <p class="err" id="perr" role="alert"></p><button class="b z" id="agrega">Agregar al pedido</button><a class="wz" id="directo" href="${esc(compra(p))}" target="_blank" rel="noopener">${WL}</a><a href="#tallas" class="nota">Ver guía de tallas</a><p class="nota">Te confirmamos disponibilidad por WhatsApp.</p>`;
   mira($('gal'));
   if(p.f.length>1){const c=$('car'),ir=d=>{const i=Math.round(c.scrollLeft/c.clientWidth)+d;c.scrollTo({left:((i+p.f.length)%p.f.length)*c.clientWidth})};
     $('ant').onclick=()=>ir(-1);$('sig').onclick=()=>ir(1);c.onscroll=()=>$('pos').textContent=(Math.round(c.scrollLeft/c.clientWidth)+1)+' de '+p.f.length;
     c.onkeydown=e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();ir(e.key==='ArrowRight'?1:-1)}}}
   const pv=()=>{const v=precio(p);document.querySelector('#inf>.p').textContent=v==null?'Pide precio':din(v+($('dsi')?.checked?DOR:0))};
   if($('dsi'))$('dsi').onchange=()=>{$('dor').hidden=!$('dsi').checked;pv();if($('dsi').checked)$('dnom').focus()};
-  $('agrega').onclick=()=>{const t=L.length?document.querySelector('[name=talla]:checked')?.value:$('tlibre').value.trim();
-    if(!t){$('perr').textContent=L.length?'Marca una talla.':'Escribe tu talla.';return}
+  const elige=()=>{const t=L.length?document.querySelector('[name=talla]:checked')?.value:$('tlibre').value.trim();
+    $('perr').textContent='';if(!t){$('perr').textContent=L.length?'Marca una talla.':'Escribe tu talla.';return}
     if(sin3(p,t)){$('perr').textContent='En NFL no manejamos 3XL. Elige otra talla.';return}
     let d='';if($('dsi')?.checked){const a=$('dnom').value.trim().toUpperCase(),b=$('dnum').value.trim();if(!a&&!b){$('perr').textContent='Escribe el nombre o el número del dorsal.';return}
       if(b&&!/^\d{1,2}$/.test(b)){$('perr').textContent='El número va del 0 al 99.';return}d=[a,b&&'#'+b].filter(Boolean).join(' ')}
+    return {t,d}};
+  $('directo').onclick=e=>{const s=elige();if(!s){e.preventDefault();$('perr').scrollIntoView({block:'center'});return}$('directo').href=compra(p,s.t,s.d)};
+  $('agrega').onclick=()=>{const s=elige();if(!s)return;const {t,d}=s;
     const x=K.find(k=>k.c===p.c&&k.t===t&&(k.d||'')===d);if(x)x.q++;else K.push({c:p.c,t,q:1,...(d&&{d})});guarda();$('prod').close();avisa('Listo, ya está en tu pedido.')};
   if(!$('prod').open)$('prod').showModal();$('prod').scrollTop=0}
 $('lista').onclick=e=>{const b=e.target.closest('[data-p]');if(b)abre(por.get(b.dataset.p))};
@@ -399,11 +412,10 @@ const lee=o=>{if(!o)return;K=(o.k||[]).filter(x=>por.has(x.c)&&x.q>0&&!sin3(por.
 const est=()=>({k:K,n:$('cnombre').value,m:$('cnota').value});
 function guarda(){try{localStorage.setItem(KEY,JSON.stringify(est()))}catch{}pinta()}
 function texto(){let t='Hola LUAF, quiero hacer este pedido:\n\n';
-  K.forEach((x,i)=>{const p=por.get(x.c),v=pieza(x);t+=`${i+1}. ${p.d==='N'?p.e+' '+p.n:p.tit}${p.sub&&p.d==='F'?' ('+p.sub+')':''}${p.k?' ('+p.k+')':''}${p.a!=='H'?' '+p.para:''}\n   Talla ${x.t}, cantidad ${x.q}, código ${x.c}${x.d?'\n   Dorsal: '+x.d:''}${v!=null?', '+din(v*x.q):''}\n`});
+  K.forEach((x,i)=>{const p=por.get(x.c),v=pieza(x);t+=`${i+1}. ${nom(p)}\n   Talla ${x.t}, cantidad ${x.q}, código ${x.c}${x.d?'\n   Dorsal: '+x.d:''}${v!=null?', '+din(v*x.q):''}\n`});
   const s=suma(),ah=ahorro();if(ah)t+='\nDescuento NFL ya aplicado: -'+din(ah);if(s!=null)t+='\nTotal: '+din(s)+(C.envioGratis?' con envío gratis':'')+'\n';if($('cnombre').value.trim())t+='\nNombre: '+$('cnombre').value.trim();if($('cnota').value.trim())t+='\nNota: '+$('cnota').value.trim();
   return t+(s==null?'\n\n¿Me confirmas precio y disponibilidad?':'\n\n¿Me confirmas disponibilidad?')}
 const suma=()=>K.length&&K.every(x=>pieza(x)!=null)?K.reduce((a,x)=>a+pieza(x)*x.q,0):null;
-const tel=String(C.whatsapp||'').replace(/\D/g,'');
 function liga(){$('wa').href='https://wa.me/'+tel+'?text='+encodeURIComponent(texto())}
 function pinta(){const c=K.reduce((a,x)=>a+x.q,0),s=suma();$('num').textContent=c;$('cv').hidden=!!c;
   $('items').innerHTML=K.map((x,i)=>{const p=por.get(x.c);return `<li><span class="ph">${img(p.f[0],'')}</span><div><strong>${esc(p.tit)}</strong><span class="nota">${esc(p.sub)}${p.a!=='H'?' · '+p.para:''}</span><br>${x.d?'Dorsal '+esc(x.d)+'<br>':''}Talla ${esc(x.t)} · ${pieza(x)==null?'Pide precio':(baja(x)?`<s class="nota" aria-label="Antes ${din(base(x))}">${din(base(x))}</s> `:'')+din(pieza(x))}<div class="cant"><button data-m="${i}" aria-label="Quitar una pieza">−</button><b>${x.q}</b><button data-s="${i}" aria-label="Agregar una pieza">+</button><button class="link" data-x="${i}">Quitar</button></div></div></li>`}).join('');
