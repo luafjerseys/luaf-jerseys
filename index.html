@@ -41,9 +41,40 @@ a{color:var(--deep)}
 .b:disabled{opacity:.45;cursor:default;box-shadow:none}
 
 header{position:sticky;top:0;z-index:10;background:#000;color:#fff}
-header .w{display:flex;align-items:center;gap:8px;min-height:64px}
-header a{color:#fff;text-decoration:none;font-weight:600;padding:12px 10px;white-space:nowrap}
-.logo{display:flex;align-items:center;gap:10px;padding-left:0;margin-right:auto;font:900 17px/1 "Saira Expanded","Saira",sans-serif}
+.avi{background:#161616;color:#fff;text-align:center;font-weight:600;font-size:14px;line-height:1.3;padding:8px 16px}.avi b{color:#4FC3F0}
+header{border-bottom:2px solid var(--azul)}
+header>.w{display:flex;align-items:center;gap:8px;min-height:64px}
+header a{color:#fff;text-decoration:none}
+.ico{display:grid;place-items:center;flex:none;width:44px;height:44px;padding:0;border:0;border-radius:99px;background:none;color:#fff}.ico:hover{background:#222}
+.ico svg,#abrir svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+#burger,#abrir svg{display:none}
+.mt{display:flex;align-items:center;gap:6px;min-height:64px;padding:0 9px;border:0;background:none;color:#fff;font:700 15px/1 "Saira",sans-serif;text-transform:uppercase;white-space:nowrap;box-shadow:inset 0 0 0 0 var(--azul)}
+.mt svg{width:10px;height:7px;fill:none;stroke:currentColor;stroke-width:2;transition:transform .15s}
+.mt[aria-expanded=true] svg{transform:rotate(180deg)}
+.mt:hover,.mt[aria-expanded=true],.mt[aria-current]{color:#4FC3F0}.mt[aria-current]{box-shadow:inset 0 -4px 0 0 var(--azul)}
+.pan{background:#0E0E0E;color:#fff}
+.pan ul{list-style:none;margin:0 auto;padding:0;display:grid;gap:4px 12px}
+.pan a{display:flex;align-items:center;gap:12px;min-height:48px;padding:4px 8px;border-radius:12px;font-weight:600;line-height:1.2}.pan a:hover{background:#222;color:#4FC3F0}
+.pan i{flex:none;width:40px;height:40px;border-radius:99px;background-color:#222;background-size:1200% 1000%}.men.car-ok .pan i{background-image:url(menu-equipos.jpg)}
+.pan small{color:#A6A6A6;font-size:13px;margin-left:4px}
+.pan .vt{display:inline-flex;margin-top:10px;padding:8px 20px;min-height:44px;border-radius:99px;background:var(--azul);color:#000;font-weight:800}.pan .vt:hover{background:#fff;color:#000}
+.vts{display:flex;flex-wrap:wrap;gap:0 10px}
+@media(min-width:1181px){
+.men{display:flex;margin-inline:auto}
+.pan{position:absolute;left:0;right:0;top:100%;max-height:calc(100dvh - 90px);overflow:auto;padding:20px 0 22px;border-bottom:2px solid var(--azul);box-shadow:0 24px 48px rgba(0,0,0,.45)}
+.pan>div{width:min(1240px,100% - 32px);margin-inline:auto}.pan ul{grid-template-columns:repeat(5,minmax(0,1fr))}
+.logo{margin-right:0!important}}
+@media(max-width:1180px){
+#burger{display:grid;margin-left:-10px}
+.men{position:absolute;left:0;right:0;top:100%;height:calc(100dvh - 66px);overflow:auto;overscroll-behavior:contain;background:#000;padding:8px 16px 40px}
+.men:not(.ab){display:none}
+.mi{border-bottom:1px solid #2A2A2A}.mt{width:100%;justify-content:space-between;min-height:56px;padding:0 4px;font-size:18px}.mt svg{width:14px;height:9px}
+.mt[aria-current]{box-shadow:none}
+.pan{background:none;padding:0 0 16px}.pan ul{grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr))}.pan a{padding-inline:4px;gap:10px;font-size:15px}
+body.fijo{overflow:hidden}}
+@media(max-width:760px){.avi{font-size:13px;padding:7px 10px}#abrir .tp{display:none}#abrir svg{display:block}#abrir{padding:8px 12px}}
+@media(max-width:360px){.logo svg{width:44px}}
+.logo{display:flex;align-items:center;gap:10px;min-height:48px;margin-right:auto;font:900 17px/1 "Saira Expanded","Saira",sans-serif}
 .logo svg{width:52px;height:auto;flex:none}.logo br{display:none}@media(max-width:480px){.logo br{display:inline}.logo{font-size:14px;line-height:1.1}}
 #abrir{min-height:44px;padding:8px 16px;background:var(--azul);color:#000}
 #num{display:inline-grid;place-items:center;min-width:24px;height:24px;padding:0 6px;border-radius:99px;background:#000;color:#fff;font:700 13px/1 "Saira",sans-serif}
@@ -171,7 +202,7 @@ fieldset{border:0;margin:0;padding:0}legend{padding:0;font-weight:700;margin-bot
 @media(max-width:760px){
 .hero .w{grid-template-columns:minmax(0,1fr);gap:28px;padding-block:32px 40px}.hero::before{top:auto;bottom:24px;height:110px;right:-420px}.tabs{flex-wrap:nowrap;overflow-x:auto;margin-inline:-16px;padding:0 22px 6px;scrollbar-width:none}.tabs button{flex:none}.equipos .tira{scrollbar-width:none}
 .fotos{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.fotos a{border-radius:12px}.fotos a:first-child{grid-column:auto}.fotos a:first-child img{aspect-ratio:1}
-header .n{display:none}.pasos ol,.guia{grid-template-columns:minmax(0,1fr)}section{padding-block:40px}
+.pasos ol,.guia{grid-template-columns:minmax(0,1fr)}section{padding-block:40px}
 #lista{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.tx{padding:10px}.tx .d{font-size:14px}.tx .p{font-size:15px}.et{left:8px;top:8px;padding:2px 8px}
 #lista .wz{margin:0 6px 8px;padding:6px;gap:5px;font-size:13px}#lista .wz img{width:24px;height:24px}
 .pg{grid-template-columns:minmax(0,1fr)}.inf{padding:20px}.busca .b{padding-inline:16px}
@@ -182,10 +213,13 @@ header .n{display:none}.pasos ol,.guia{grid-template-columns:minmax(0,1fr)}secti
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="iso" viewBox="0 0 988.25 411.38"><path d="M520.712 411.349L113.833 411.349A113.706 113.706 0 0 1 29.236 221.666L185.922 47.202A72.715 72.715 0 0 1 307.376 123.189L240.585 287.373A55.66 55.66 0 0 0 292.142 364.006L336.098 364.006A53.953 53.953 0 0 0 378.716 343.138L445.311 257.356A95.456 95.456 0 1 1 520.712 411.349ZM467.571 0.117L874.45 0.117A113.706 113.706 0 0 1 959.047 189.8L802.361 364.263A72.715 72.715 0 0 1 680.907 288.277L747.697 124.093A55.66 55.66 0 0 0 696.141 47.46L652.185 47.46A53.953 53.953 0 0 0 609.567 68.328L542.972 154.109A95.456 95.456 0 1 1 467.571 0.117Z"/></symbol></svg>
 
-<header><div class="w">
+<p class="avi" id="avi" hidden></p>
+<header id="cab"><div class="w">
+<button class="ico" id="burger" aria-label="Menú" aria-expanded="false" aria-controls="men"><svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
 <a class="logo" href="#inicio" aria-label="LUAF Jerseys, inicio"><svg viewBox="0 0 988.25 411.38" fill="#039ED9"><use href="#iso"/></svg><span>LUAF <br>JERSEYS</span></a>
-<a class="n" href="#nfl">NFL</a><a class="n" href="#futbol">Futbol</a><a class="n" href="#tallas">Tallas</a>
-<button class="b" id="abrir">Mi pedido <span id="num">0</span></button>
+<nav class="men" id="men" aria-label="Equipos y categorías"></nav>
+<button class="ico" id="lupa" aria-label="Buscar jerseys"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/></svg></button>
+<button class="b" id="abrir" aria-label="Mi pedido"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 13H4zM8.5 8V6.5a3.5 3.5 0 0 1 7 0V8"/></svg><span class="tp">Mi pedido</span> <span id="num">0</span></button>
 </div></header>
 
 <main id="inicio">
@@ -247,7 +281,7 @@ header .n{display:none}.pasos ol,.guia{grid-template-columns:minmax(0,1fr)}secti
 </main>
 
 <footer><div class="w"><svg viewBox="0 0 988.25 411.38" fill="#fff" role="img" aria-label="LUAF"><use href="#iso"/></svg>
-<div><a id="ig" href="https://www.instagram.com/luafjerseys_/">Instagram: @luafjerseys_</a></div></div></footer>
+<div><a href="#tallas" style="margin-right:24px">Guía de tallas</a><a id="ig" href="https://www.instagram.com/luafjerseys_/">Instagram: @luafjerseys_</a></div></div></footer>
 
 <dialog id="prod" aria-labelledby="pn"><button class="x" data-c aria-label="Cerrar">×</button><div class="pg"><div class="gal" id="gal"></div><div class="inf" id="inf"></div></div></dialog>
 <dialog id="cesta" aria-labelledby="ct"><button class="x" data-c aria-label="Cerrar">×</button><div class="ce">
@@ -320,7 +354,8 @@ function equipos(){const m=new Map;for(const p of P)if((!F.d||p.d===F.d)&&(!F.g|
   $('fe').value=F.e;if(!$('fe').value)F.e=''}
 const pasa=p=>(!F.d||p.d===F.d)&&(!F.g||p.g===F.g)&&(!F.e||p.e===F.e)&&(!F.v||p.v===F.v)&&(!F.a||p.a===F.a)&&
   (!F.t||(F.t==='l'?p.l:F.t==='r'?p.ropa:F.t==='p'?/^Portero/.test(p.n):!p.l&&!p.ropa));
-function filtra(){const w=pla(F.q).split(/\s+/).filter(Boolean);hay=P.filter(p=>pasa(p)&&w.every(x=>p.b.includes(x)));n=0;$('lista').innerHTML='';
+let marca=()=>{};
+function filtra(){marca();const w=pla(F.q).split(/\s+/).filter(Boolean);hay=P.filter(p=>pasa(p)&&w.every(x=>p.b.includes(x)));n=0;$('lista').innerHTML='';
   document.querySelectorAll('#tabs button').forEach((b,i)=>b.setAttribute('aria-pressed',TAB[i][1]===F.d&&TAB[i][2]===F.g));
   for(const k of ['v','a','t'])$('f'+k).value=F[k];$('fe').value=F.e;if($('q').value!==F.q)$('q').value=F.q;
   $('cuenta').textContent=hay.length.toLocaleString('es-MX')+(hay.length===1?' modelo':' modelos');
@@ -365,15 +400,57 @@ $('tf').innerHTML=bot([...cuenta(p=>p.d==='F'&&p.g!=='Liga MX')].sort((a,b)=>b[1
 document.querySelector('.equipos').onclick=e=>{const b=e.target.closest('[data-h]');if(b){if(location.hash==='#'+b.dataset.h)ruta();else location.hash=b.dataset.h}};
 
 /* rutas */
+const RUT={'liga-mx':{d:'F',g:'Liga MX'},selecciones:{d:'F',g:'Selecciones'},europa:{d:'F',g:'Europa'},americas:{d:'F',g:'Américas'},retro:{v:'Retro'},mujer:{a:'M'},ninos:{a:'N'}};
 const EQ=new Map(P.map(p=>[(p.d==='N'?'nfl-':'futbol-')+slug(p.e),p]));
 function ruta(){const h=location.hash.slice(1),c=h.toUpperCase();
   if(por.has(c)){abre(por.get(c));return}
   if($('prod').open)$('prod').close();
   if(h==='catalogo'){pon({});alCat()}
   else if(h==='nfl'||h==='futbol'){pon({d:h==='nfl'?'N':'F'});alCat()}
+  else if(RUT[h]){pon(RUT[h]);alCat()}
   else if(EQ.has(h)){const p=EQ.get(h);pon({d:p.d,g:p.d==='F'?p.g:'',e:p.e});alCat()}}
 addEventListener('hashchange',ruta);
-document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(a&&a.getAttribute('href')===location.hash&&/^#(nfl|futbol|catalogo)/.test(location.hash)){e.preventDefault();ruta()}});
+
+/* barra de arriba: MFOTO es el orden de las fotos en menu-equipos.jpg (12 por fila) */
+{const MFOTO='nfl-atlanta-falcons nfl-baltimore-ravens nfl-buffalo-bills nfl-carolina-panthers nfl-chicago-bears nfl-cincinnati-bengals nfl-dallas-cowboys nfl-denver-broncos nfl-detroit-lions nfl-green-bay-packers nfl-houston-texans nfl-indianapolis-colts nfl-jacksonville-jaguars nfl-kansas-city-chiefs nfl-las-vegas-raiders nfl-los-angeles-rams nfl-miami-dolphins nfl-minnesota-vikings nfl-new-england-patriots nfl-new-orleans-saints nfl-new-york-giants nfl-philadelphia-eagles nfl-pittsburgh-steelers nfl-san-francisco-49ers nfl-seattle-seahawks nfl-tampa-bay-buccaneers nfl-washington-commanders futbol-america futbol-chivas futbol-monterrey futbol-tigres futbol-cruz-azul futbol-toluca futbol-pumas futbol-atlas futbol-tijuana futbol-puebla futbol-pachuca futbol-santos-laguna futbol-necaxa futbol-leon futbol-atlante futbol-queretaro futbol-san-luis futbol-toros-neza futbol-juarez futbol-leones-negros futbol-mazatlan futbol-mexico futbol-japon futbol-brasil futbol-argentina futbol-portugal futbol-alemania futbol-espana futbol-francia futbol-italia futbol-inglaterra futbol-colombia futbol-paises-bajos futbol-jamaica futbol-argelia futbol-belgica futbol-uruguay futbol-estados-unidos futbol-escocia futbol-nigeria futbol-palestina futbol-chile futbol-venezuela futbol-corea-del-sur futbol-croacia futbol-real-madrid futbol-barcelona futbol-napoli futbol-ac-milan futbol-manchester-united futbol-arsenal futbol-bayern-munich futbol-juventus futbol-liverpool futbol-inter-de-milan futbol-celtic futbol-psg futbol-manchester-city futbol-chelsea futbol-bayer-leverkusen futbol-ajax futbol-tottenham futbol-betis futbol-atletico-de-madrid futbol-athletic-bilbao futbol-flamengo futbol-corinthians futbol-inter-miami futbol-palmeiras futbol-boca-juniors futbol-river-plate futbol-al-hilal futbol-al-ahli futbol-al-nassr jugador-jaxon-smith-njigba jugador-fred-warner jugador-bo-nix jugador-drake-maye jugador-christian-mccaffrey jugador-jordan-love jugador-t-j-watt jugador-josh-allen jugador-joe-burrow jugador-ceedee-lamb jugador-patrick-mahomes jugador-puka-nacua jugador-george-kittle jugador-lamar-jackson jugador-dak-prescott jugador-nik-bonitto jugador-christian-gonzalez jugador-saquon-barkley'.split(' '),CH='<svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.5l5 5 5-5"/></svg>';
+const jug=new Map;for(const p of P)if(p.d==='N'){const n=p.n.replace(/ #\d+$/,''),s='jugador-'+slug(n);if(!jug.has(s))jug.set(s,[n,0]);jug.get(s)[1]++}
+for(const [s,[n]] of jug)RUT[s]={d:'N',q:n};
+const tot=new Map;for(const p of P){const s=(p.d==='N'?'nfl-':'futbol-')+slug(p.e);tot.set(s,[p.e,(tot.get(s)?.[1]||0)+1,p.g])}
+const lig=(f)=>MFOTO.filter(s=>(tot.has(s)||jug.has(s))&&f(s,tot.get(s))).map(s=>{const i=MFOTO.indexOf(s),[n,c]=tot.get(s)||jug.get(s);
+  return `<li><a href="#${s}"><i style="background-position:${(i%12)/11*100}% ${Math.floor(i/12)/9*100}%"></i><span>${esc(n)}<small>${c}</small></span></a></li>`}).join('');
+const es=(...g)=>(s,t)=>s.startsWith('futbol-')&&t&&g.includes(t[2]);
+const M=[['NFL',()=>F.d==='N'&&!F.q,(s)=>s.startsWith('nfl-'),[['nfl','Ver todo NFL']]],
+ ['Liga MX',()=>F.g==='Liga MX',es('Liga MX'),[['liga-mx','Ver toda la Liga MX']]],
+ ['Selecciones',()=>F.g==='Selecciones',es('Selecciones'),[['selecciones','Ver todas las selecciones']]],
+ ['Clubes',()=>['Europa','Américas','Resto del mundo'].includes(F.g),es('Europa','Américas','Resto del mundo'),[['europa','Ver todo Europa'],['americas','Ver todo Américas']]],
+ ['Jugadores',()=>F.d==='N'&&!!F.q,(s)=>s.startsWith('jugador-'),[]],
+ ['Retro',()=>F.v==='Retro','retro'],['Mujer',()=>F.a==='M','mujer'],['Niños',()=>F.a==='N','ninos']];
+const men=$('men'),cab=$('cab'),ancho=matchMedia('(min-width:1181px)');
+men.innerHTML=M.map(([n,,f,v],i)=>typeof f==='string'?`<div class="mi"><a class="mt" href="#${f}">${n}</a></div>`
+  :`<div class="mi"><button class="mt" aria-expanded="false" aria-controls="pan${i}">${n}${CH}</button><div class="pan" id="pan${i}" hidden><div><ul>${lig(f)}</ul>${v.length?`<div class="vts">${v.map(([h,x])=>`<a class="vt" href="#${h}">${x}</a>`).join('')}</div>`:''}</div></div></div>`).join('');
+const bots=[...men.querySelectorAll('button.mt')];
+const abreM=b=>{for(const x of bots){x.setAttribute('aria-expanded',x===b);x.nextElementSibling.hidden=x!==b}if(b)men.classList.add('car-ok')};
+const movil=si=>{men.classList.toggle('ab',si);document.body.classList.toggle('fijo',si);$('burger').setAttribute('aria-expanded',si);$('burger').setAttribute('aria-label',si?'Cerrar menú':'Menú');
+  if(si){cab.scrollIntoView();men.style.height=`calc(100dvh - ${Math.floor(cab.getBoundingClientRect().bottom)-2}px)`}else men.style.height='';if(!si)abreM()};
+let raton=false,cie;
+for(const b of bots){
+  b.onclick=()=>{const a=b.getAttribute('aria-expanded')==='true';abreM(a&&!(raton&&ancho.matches)?null:b)};
+  b.parentElement.onpointerenter=e=>{raton=e.pointerType==='mouse';clearTimeout(cie);if(raton&&ancho.matches)cie=setTimeout(()=>abreM(b),90)}}
+men.querySelectorAll('a.mt').forEach(a=>a.onpointerenter=e=>{if(e.pointerType==='mouse'&&ancho.matches){clearTimeout(cie);abreM()}});
+cab.onpointerleave=e=>{if(e.pointerType==='mouse'&&ancho.matches){clearTimeout(cie);cie=setTimeout(()=>abreM(),200)}};
+document.addEventListener('keydown',e=>{raton=false;if(e.key!=='Escape'||document.querySelector('dialog[open]'))return;const b=bots.find(x=>x.getAttribute('aria-expanded')==='true');
+  if(b){abreM();b.focus()}else if(men.classList.contains('ab')){movil(false);$('burger').focus()}});
+document.addEventListener('pointerdown',e=>{if(ancho.matches&&!cab.contains(e.target))abreM()});
+men.addEventListener('focusout',e=>{if(ancho.matches&&e.relatedTarget&&!men.contains(e.relatedTarget))abreM()});
+men.addEventListener('click',e=>{if(e.target.closest('a')){clearTimeout(cie);movil(false)}},true);
+$('burger').onclick=()=>movil(!men.classList.contains('ab'));
+ancho.onchange=()=>movil(false);
+$('lupa').onclick=()=>{movil(false);alCat();$('q').focus({preventScroll:true})};
+marca=()=>men.querySelectorAll('.mt').forEach((b,i)=>M[i][1]()?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current'));
+const av=[C.envioGratis&&'<b>Envío gratis</b>',DP&&`Lleva ${DD} o más de NFL: <b>$${DP} menos</b> c/u`].filter(Boolean);
+if(av.length){$('avi').innerHTML=av.join(' · ');$('avi').hidden=false}}
+
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(a&&a.getAttribute('href')===location.hash&&!/^#(inicio|tallas)$/.test(location.hash)){e.preventDefault();ruta()}});
 
 /* producto */
 let act=null,volver='';
