@@ -53,5 +53,5 @@ window.LUAF = {
   precioPorCodigo: {},
 
   // Códigos que ya no quieres mostrar. Ejemplo: ["N014", "F0102"]
-  ocultar: []
+  ocultar: ["F1809", "F1810", "F1811"]
 };
