@@ -49,6 +49,23 @@ window.LUAF = {
     }
   ],
 
+  // Portada: categorías con foto. "foto" es el código de un jersey.
+  categorias: [
+    { nombre: "NFL", liga: "#nfl", foto: "N080" },
+    { nombre: "Liga MX", liga: "#liga-mx", foto: "F0671" },
+    { nombre: "Selecciones", liga: "#selecciones", foto: "F1341" },
+    { nombre: "Retro", liga: "#retro", foto: "F1888" }
+  ],
+
+  // Portada: filas de jerseys. Pon 3 códigos en cada una.
+  filas: [
+    { titulo: "NFL", texto: "Mahomes, McCaffrey, CeeDee Lamb y más. Lleva 2 o más y cada uno baja $50.", liga: "#nfl", jerseys: ["N051", "N091", "N020"] },
+    { titulo: "Liga MX", texto: "América, Chivas, Tigres y todos los demás, con los modelos de esta temporada.", liga: "#liga-mx", jerseys: ["F0001", "F0217", "F0540"] },
+    { titulo: "Selecciones", texto: "México, Argentina, Brasil y más países, en versión fan y jugador.", liga: "#selecciones", jerseys: ["F1082", "F1337", "F1298"] },
+    { titulo: "Clubes", resalta: "de Europa", texto: "Real Madrid, Barcelona, Manchester United y otros grandes.", liga: "#europa", jerseys: ["F1596", "F1705", "F1869"] },
+    { titulo: "Retro", texto: "Los jerseys que marcaron época.", liga: "#retro", jerseys: ["F1163", "F1692", "F1793"] }
+  ],
+
   // Precio especial para un producto, por su código. Ejemplo: { N001: 899, F0025: 750 }
   precioPorCodigo: { F2304: 799 },  // F2304: Hormiga #34, ya trae nombre y número
 
