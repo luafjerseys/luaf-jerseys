@@ -1,7 +1,7 @@
 // Datos de LUAF Jerseys. Cambia solo lo que está después de los dos puntos.
 window.LUAF = {
   // Número de WhatsApp con código de país y sin signos (52 es México).
-  whatsapp: "526271322563",
+  whatsapp: "526141010064",
 
   instagram: "luafjerseys_",
 
