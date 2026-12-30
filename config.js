@@ -5,6 +5,12 @@ window.LUAF = {
 
   instagram: "luafjerseys_",
 
+  // Historias destacadas de Instagram con testimonios (el id sale en el enlace de la destacada).
+  testimonios: [
+    { nombre: "Clientes", id: "18111571606481406" },
+    { nombre: "Clientes 2", id: "18494746873115446" }
+  ],
+
   // true muestra "Envío gratis" en el pedido y en el mensaje.
   envioGratis: true,
 
